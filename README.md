@@ -1,2 +1,0 @@
-# rushpro
-rushpro platformasi 
