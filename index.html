@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>RushPro | O'quv Markazi</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Plus Jakarta Sans',sans-serif;box-sizing:border-box}
+:root{
+  --purple1:#7c3aed;--purple2:#6d28d9;--purple3:#5b21b6;
+  --pink1:#ec4899;--teal1:#14b8a6;--gold:#f59e0b;
+  --glass-bg:rgba(255,255,255,0.08);--glass-bg2:rgba(255,255,255,0.13);
+  --glass-border:rgba(255,255,255,0.18);--glass-border2:rgba(255,255,255,0.28);
+  --shadow:0 8px 32px rgba(0,0,0,0.25);--shadow-lg:0 20px 60px rgba(0,0,0,0.35);
+  --text1:#fff;--text2:rgba(255,255,255,0.7);--text3:rgba(255,255,255,0.45)
+}
+body{
+  background:linear-gradient(135deg,#0f0c29 0%,#302b63 50%,#24243e 100%);
+  min-height:100vh;overflow-x:hidden;color:#fff
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 15% 20%,rgba(124,58,237,0.25) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 75%,rgba(236,72,153,0.15) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 50%,rgba(20,184,166,0.08) 0%,transparent 60%);
+  pointer-events:none;z-index:0
+}
+#app{position:relative;z-index:1}
+
+/* GLASS */
+.glass{background:var(--glass-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--glass-border);box-shadow:var(--shadow);border-radius:24px}
+.glass-sm{background:var(--glass-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glass-border);border-radius:16px}
+.glass-card{background:var(--glass-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--glass-border);border-radius:18px;transition:all .3s cubic-bezier(.4,0,.2,1)}
+.glass-card:hover{background:var(--glass-bg2);border-color:var(--glass-border2);transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,0.3)}
+.glass-inner{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:14px;border:none;cursor:pointer;font-weight:600;font-size:14px;transition:all .25s;text-decoration:none;white-space:nowrap}
+.btn-purple{background:linear-gradient(135deg,var(--purple1),var(--purple2));color:#fff;box-shadow:0 4px 20px rgba(124,58,237,0.45)}
+.btn-purple:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,58,237,0.65)}
+.btn-purple:active{transform:scale(0.97)}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 4px 20px rgba(245,158,11,0.4)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-green{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 4px 16px rgba(16,185,129,0.4)}
+.btn-green:hover{transform:translateY(-2px)}
+.btn-red{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;box-shadow:0 4px 16px rgba(239,68,68,0.35)}
+.btn-red:hover{transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,0.1);color:#fff;border:1px solid var(--glass-border)}
+.btn-ghost:hover{background:rgba(255,255,255,0.18)}
+.btn-sm{padding:7px 14px;font-size:13px;border-radius:10px}
+.btn-xs{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn-full{width:100%}
+.btn-icon{width:38px;height:38px;padding:0;border-radius:10px;flex-shrink:0}
+
+/* INPUTS */
+.inp{background:rgba(255,255,255,0.07);border:1.5px solid var(--glass-border);border-radius:12px;padding:11px 14px;color:#fff;font-size:14px;font-family:inherit;transition:all .25s;width:100%;outline:none}
+.inp:focus{border-color:var(--purple1);background:rgba(124,58,237,0.1);box-shadow:0 0 0 3px rgba(124,58,237,0.15)}
+.inp::placeholder{color:var(--text3)}
+.inp option{background:#1e1b4b;color:#fff}
+textarea.inp{resize:vertical;min-height:80px}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700}
+.badge-purple{background:rgba(124,58,237,0.25);color:#c4b5fd;border:1px solid rgba(124,58,237,0.35)}
+.badge-teal{background:rgba(20,184,166,0.2);color:#5eead4;border:1px solid rgba(20,184,166,0.3)}
+.badge-gold{background:rgba(245,158,11,0.2);color:#fcd34d;border:1px solid rgba(245,158,11,0.3)}
+.badge-green{background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3)}
+.badge-red{background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.3)}
+.badge-gray{background:rgba(255,255,255,0.08);color:var(--text2);border:1px solid var(--glass-border)}
+.badge-orange{background:rgba(249,115,22,0.2);color:#fdba74;border:1px solid rgba(249,115,22,0.3)}
+
+/* TABS */
+.tab-bar{display:flex;gap:4px;padding:5px;background:rgba(255,255,255,0.06);border-radius:16px;border:1px solid var(--glass-border)}
+.tab-btn{flex:1;padding:8px 12px;border-radius:12px;border:none;cursor:pointer;font-weight:600;font-size:13px;transition:all .25s;color:var(--text2);background:transparent}
+.tab-btn.active{background:linear-gradient(135deg,var(--purple1),var(--purple2));color:#fff;box-shadow:0 4px 15px rgba(124,58,237,0.4)}
+.tab-btn:hover:not(.active){background:rgba(255,255,255,0.08);color:#fff}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;z-index:1000;animation:fadeIn .2s ease}
+.modal-sheet{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:linear-gradient(170deg,#1e1b4b,#312e81);border:1px solid var(--glass-border);border-radius:28px 28px 0 0;padding:8px 22px 24px;animation:slideUp .3s ease}
+.modal-handle{width:40px;height:4px;background:rgba(255,255,255,0.25);border-radius:2px;margin:10px auto 18px;cursor:pointer}
+.modal-center{align-items:center;padding:20px}
+.modal-box{width:90%;max-width:480px;max-height:92vh;overflow-y:auto;background:linear-gradient(160deg,#1e1b4b,#312e81);border:1px solid var(--glass-border);border-radius:24px;padding:26px;animation:popIn .25s ease}
+
+/* CARDS */
+.stat-box{background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);border-radius:16px;padding:16px;text-align:center}
+.stat-num{font-size:28px;font-weight:800;line-height:1.1}
+.stat-lbl{font-size:12px;color:var(--text3);margin-top:4px;font-weight:500}
+
+/* PROGRESS */
+.prog-bar{height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--purple1),var(--pink1));border-radius:3px;transition:width .5s ease}
+
+/* ANSWER OPTIONS */
+.ans-opt{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,0.06);border:1.5px solid var(--glass-border);cursor:pointer;transition:all .2s;user-select:none}
+.ans-opt:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25)}
+.ans-opt.selected{background:rgba(124,58,237,0.15);border-color:var(--purple1)}
+.ans-opt.correct{background:rgba(16,185,129,0.15);border-color:#10b981}
+.ans-opt.wrong{background:rgba(239,68,68,0.12);border-color:#ef4444}
+.ans-letter{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;background:rgba(255,255,255,0.08);border:1.5px solid var(--glass-border);transition:all .2s}
+.ans-opt.selected .ans-letter{background:var(--purple1);border-color:var(--purple1);color:#fff}
+.ans-opt.correct .ans-letter{background:#10b981;border-color:#10b981;color:#fff}
+.ans-opt.wrong .ans-letter{background:#ef4444;border-color:#ef4444;color:#fff}
+
+/* TIMER */
+.timer-box{font-variant-numeric:tabular-nums;font-size:22px;font-weight:800;padding:10px 18px;border-radius:14px;background:rgba(255,255,255,0.08);border:1px solid var(--glass-border);letter-spacing:.05em}
+.timer-warn{background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.4);color:#fca5a5;animation:pulse 1s infinite}
+
+/* Q-NAV PILLS */
+.q-pill{width:34px;height:34px;border-radius:9px;border:none;cursor:pointer;font-weight:700;font-size:13px;transition:all .2s}
+.q-pill.answered{background:rgba(16,185,129,0.25);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3)}
+.q-pill.current{background:var(--purple1);color:#fff;box-shadow:0 3px 12px rgba(124,58,237,0.5)}
+.q-pill.empty{background:rgba(255,255,255,0.07);color:var(--text3);border:1px solid var(--glass-border)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.2);border-radius:3px}
+
+/* TOAST */
+.toast{position:fixed;top:20px;right:20px;z-index:9999;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;backdrop-filter:blur(16px);border:1px solid;animation:slideInRight .3s ease;max-width:300px}
+.toast-success{background:rgba(16,185,129,0.2);border-color:rgba(16,185,129,0.4);color:#6ee7b7}
+.toast-error{background:rgba(239,68,68,0.2);border-color:rgba(239,68,68,0.4);color:#fca5a5}
+.toast-info{background:rgba(124,58,237,0.2);border-color:rgba(124,58,237,0.4);color:#c4b5fd}
+
+/* RANKING */
+.rank-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border);transition:all .25s}
+.rank-row:hover{background:rgba(255,255,255,0.1);transform:translateX(4px)}
+.rank-row.me{background:rgba(124,58,237,0.15);border-color:rgba(124,58,237,0.4)}
+
+/* RESULT CIRCLE */
+.result-ring{position:relative;width:130px;height:130px;margin:0 auto}
+.result-ring svg{transform:rotate(-90deg)}
+.result-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fade-in{animation:fadeIn .4s ease}
+.spin{animation:spin .7s linear infinite}
+
+/* BOTTOM NAV */
+.btm-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(15,12,41,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--glass-border);display:flex;padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:100}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;cursor:pointer;transition:all .25s;background:none;border:none;color:var(--text3)}
+.nav-btn.active{color:#a78bfa}
+.nav-btn.active .nav-icon-wrap{background:rgba(124,58,237,0.2);border-color:rgba(124,58,237,0.4)}
+.nav-icon-wrap{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,0.05);border:1px solid transparent;transition:all .25s}
+.nav-lbl{font-size:10px;font-weight:600}
+
+/* NOTIFICATION DOT */
+.notif-dot{width:8px;height:8px;background:#ef4444;border-radius:50%;position:absolute;top:8px;right:8px}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--glass-border);margin:16px 0}
+
+/* SWITCH */
+.switch{position:relative;display:inline-block;width:44px;height:24px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,0.15);border-radius:12px;transition:.3s}
+.slider::before{content:'';position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:white;border-radius:50%;transition:.3s}
+input:checked+.slider{background:var(--purple1)}
+input:checked+.slider::before{transform:translateX(20px)}
+</style>
+</head>
+<body>
+<div id="app" class="max-w-2xl mx-auto px-3 py-4 pb-24"></div>
+
+<script>
+// ============================================================
+// DATA STORE
+// ============================================================
+const KEYS = {
+  settings:'rp_settings', subjects:'rp_subjects', users:'rp_users',
+  tests:'rp_tests', results:'rp_results', requests:'rp_requests', payments:'rp_payments'
+};
+
+let S = {
+  name:'RushPro', logo:'🚀',
+  premiumPrice:50000, currency:"so'm",
+  payPhone:'+998 90 123 45 67', payTg:'@rushpro_admin',
+  payNote:'To\'lov qilganingizdan so\'ng admin bilan bog\'laning.',
+  autoActivate:false
+};
+let subjects = [
+  {id:'s1',name:'Matematika',icon:'📐',color:'purple'},
+  {id:'s2',name:'Ona tili',icon:'📖',color:'teal'},
+  {id:'s3',name:'Ingliz tili',icon:'🌍',color:'pink'},
+  {id:'s4',name:'Fizika',icon:'⚡',color:'orange'},
+  {id:'s5',name:'Kimyo',icon:'🧪',color:'green'},
+  {id:'s6',name:'Tarix',icon:'🏛️',color:'gold'},
+  {id:'s7',name:'Biologiya',icon:'🌿',color:'lime'},
+  {id:'s8',name:'Informatika',icon:'💻',color:'sky'}
+];
+let users = [
+  {id:'u1',email:'admin@admin.com',pass:'admin123',name:'Admin',role:'admin',premium:true,active:true,score:0,avatar:'👑',phone:'',tg:'',created:new Date().toISOString(),premiumExpires:null},
+  {id:'u2',email:'student@test.com',pass:'123456',name:'Ali Valiyev',role:'student',premium:false,active:true,score:1250,avatar:'👨‍🎓',phone:'+998 90 111 11 11',tg:'@alivaliyev',created:new Date().toISOString(),premiumExpires:null},
+  {id:'u3',email:'manager@test.com',pass:'123456',name:'Nodira Xolova',role:'manager',premium:false,active:true,score:0,avatar:'👩‍💼',phone:'',tg:'',created:new Date().toISOString(),premiumExpires:null}
+];
+let tests = [
+  {id:'t1',title:'Matematika Asoslari',sid:'s1',desc:'5-sinf matematika',premium:false,time:300,active:true,passPercent:60,createdBy:'u1',created:new Date().toISOString(),
+    questions:[
+      {id:'q1',text:'5 + 3 = ?',opts:['6','7','8','9'],ans:2,pts:1},
+      {id:'q2',text:'10 - 4 = ?',opts:['5','6','7','8'],ans:1,pts:1},
+      {id:'q3',text:'3 × 4 = ?',opts:['10','11','12','13'],ans:2,pts:1},
+      {id:'q4',text:'15 ÷ 3 = ?',opts:['3','4','5','6'],ans:2,pts:1},
+      {id:'q5',text:'9 + 6 = ?',opts:['14','15','16','17'],ans:1,pts:1}
+    ]
+  },
+  {id:'t2',title:'Ona Tili Grammatika',sid:'s2',desc:'O\'zbek tili asoslari',premium:false,time:300,active:true,passPercent:60,createdBy:'u1',created:new Date().toISOString(),
+    questions:[
+      {id:'q6',text:'"Kitob" so\'zining ko\'pligi?',opts:['Kitoblar','Kitob','Kitobi','Kitobning'],ans:0,pts:1},
+      {id:'q7',text:'Sinonim nima?',opts:['Ma\'nodoshlar','Qarama-qarshi so\'zlar','Bir xil yoziladigan so\'zlar','Ko\'chma ma\'no'],ans:0,pts:1},
+      {id:'q8',text:'"Go\'zal" so\'zining antonimi?',opts:['Chiroyli','Ko\'rkam','Xunuk','Suluv'],ans:2,pts:1},
+      {id:'q9',text:'Fe\'l qaysi savolga javob beradi?',opts:['Kim? Nima?','Qanday? Qanaqa?','Nima qilmoq?','Qancha?'],ans:2,pts:1},
+      {id:'q10',text:'Otning bosh belgisi nima?',opts:['Kim? Nima?','Qanday?','Nima qildi?','Qancha?'],ans:0,pts:1}
+    ]
+  },
+  {id:'t3',title:'Premium Matematika',sid:'s1',desc:'Advanced algebra',premium:true,time:600,active:true,passPercent:70,createdBy:'u1',created:new Date().toISOString(),
+    questions:[
+      {id:'q11',text:'x² = 25, x = ?',opts:['5','-5','5 yoki -5','Hech qaysi'],ans:2,pts:2},
+      {id:'q12',text:'2x + 3 = 11, x = ?',opts:['3','4','5','6'],ans:1,pts:2},
+      {id:'q13',text:'Kvadratning perimetri 20 sm, tomoni?',opts:['4 sm','5 sm','6 sm','7 sm'],ans:1,pts:2},
+      {id:'q14',text:'1/2 + 1/3 = ?',opts:['2/5','3/5','5/6','1/6'],ans:2,pts:2},
+      {id:'q15',text:'√64 = ?',opts:['6','7','8','9'],ans:2,pts:2}
+    ]
+  }
+];
+let results = [];
+let requests = [];
+let payments = [];
+
+// State
+let me = null, curTest = null, userAnswers = [], editTest = null, editQIdx = null;
+let timerInt = null, timeLeft = 0, chartInst = null;
+let adminTab = 'dash', managerTab = 'tests', studentTab = 'tests';
+
+// ============================================================
+// STORAGE
+// ============================================================
+function load(){
+  try {
+    const g = k => { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; };
+    S = g(KEYS.settings) || S;
+    subjects = g(KEYS.subjects) || subjects;
+    users = g(KEYS.users) || users;
+    tests = g(KEYS.tests) || tests;
+    results = g(KEYS.results) || results;
+    requests = g(KEYS.requests) || requests;
+    payments = g(KEYS.payments) || payments;
+    document.title = S.name;
+    checkPremiumExpiry();
+  } catch(e) {}
+}
+function save(){
+  try {
+    localStorage.setItem(KEYS.settings, JSON.stringify(S));
+    localStorage.setItem(KEYS.subjects, JSON.stringify(subjects));
+    localStorage.setItem(KEYS.users, JSON.stringify(users));
+    localStorage.setItem(KEYS.tests, JSON.stringify(tests));
+    localStorage.setItem(KEYS.results, JSON.stringify(results));
+    localStorage.setItem(KEYS.requests, JSON.stringify(requests));
+    localStorage.setItem(KEYS.payments, JSON.stringify(payments));
+  } catch(e) {}
+}
+function checkPremiumExpiry(){
+  const now = Date.now();
+  users.forEach(u => {
+    if(u.premium && u.premiumExpires && new Date(u.premiumExpires) < now) {
+      u.premium = false; u.premiumExpires = null;
+    }
+  });
+  save();
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2);
+const fmt = n => new Intl.NumberFormat('uz-UZ').format(n);
+const fmtTime = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+const fmtDate = d => new Date(d).toLocaleDateString('uz-UZ',{day:'2-digit',month:'short',year:'numeric'});
+const getSub = id => subjects.find(s => s.id === id) || {name:'Fan',icon:'📚',color:'gray'};
+const getUser = id => users.find(u => u.id === id);
+const subColors = {purple:'bg-purple-500/25 text-purple-300',teal:'bg-teal-500/25 text-teal-300',
+  pink:'bg-pink-500/25 text-pink-300',orange:'bg-orange-500/25 text-orange-300',
+  green:'bg-green-500/25 text-green-300',gold:'bg-yellow-500/25 text-yellow-300',
+  lime:'bg-lime-500/25 text-lime-300',sky:'bg-sky-500/25 text-sky-300',gray:'bg-white/10 text-white/60'};
+const subBorder = {purple:'border-purple-500/40',teal:'border-teal-500/40',pink:'border-pink-500/40',
+  orange:'border-orange-500/40',green:'border-green-500/40',gold:'border-yellow-500/40',
+  lime:'border-lime-500/40',sky:'border-sky-500/40',gray:'border-white/20'};
+
+function toast(msg, type='success', dur=3000){
+  const el = document.createElement('div');
+  const icons = {success:'✅',error:'❌',info:'ℹ️'};
+  el.className = `toast toast-${type}`;
+  el.innerHTML = `${icons[type]||''} ${msg}`;
+  document.body.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transform='translateX(110%)';setTimeout(()=>el.remove(),400)}, dur);
+}
+
+function confirm2(msg){return confirm(msg)}
+
+function daysLeft(dateStr){
+  if(!dateStr) return 0;
+  const d = Math.ceil((new Date(dateStr)-Date.now())/(86400000));
+  return d > 0 ? d : 0;
+}
+
+function getUserRank(userId){
+  const ranked = [...users].filter(u=>u.role==='student').sort((a,b)=>(b.score||0)-(a.score||0));
+  const idx = ranked.findIndex(u=>u.id===userId);
+  return idx >= 0 ? idx+1 : '-';
+}
+
+function calcMaxScore(test){
+  return test.questions.reduce((s,q)=>s+(q.pts||1),0);
+}
+
+function updateScore(userId){
+  const u = users.find(u=>u.id===userId);
+  if(u) u.score = results.filter(r=>r.uid===userId).reduce((s,r)=>s+(r.score||0),0);
+  save();
+}
+
+function getPendingCount(){
+  return requests.filter(r=>r.status==='pending').length + payments.filter(p=>p.status==='pending').length;
+}
+
+// ============================================================
+// RENDER MAIN
+// ============================================================
+function render(){
+  stopTimer();
+  const app = document.getElementById('app');
+  if(!app) return;
+  if(!me){ app.innerHTML = renderLogin(); attachLogin(); return; }
+  if(me.role==='admin'){ app.innerHTML = renderAdmin(); attachAdmin(); return; }
+  if(me.role==='manager'){
+    if(!users.find(u=>u.id===me.id)?.active){ renderPending(); return; }
+    app.innerHTML = renderManager(); return;
+  }
+  renderStudent();
+}
+
+// ============================================================
+// LOGIN / REGISTER
+// ============================================================
+function renderLogin(){
+  return `
+  <div class="min-h-screen flex items-center justify-center p-4 fade-in">
+    <div class="glass w-full max-w-sm p-8">
+      <div class="text-center mb-8">
+        <div style="font-size:56px;margin-bottom:12px">${S.logo}</div>
+        <h1 style="font-size:26px;font-weight:800;margin-bottom:6px">${S.name}</h1>
+        <p style="color:var(--text2);font-size:14px">Bilimlar dunyosiga xush kelibsiz 🎓</p>
+      </div>
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:14px">
+        <div>
+          <label class="lbl">📧 Email</label>
+          <input class="inp" type="email" id="lEmail" placeholder="email@example.com" required>
+        </div>
+        <div>
+          <label class="lbl">🔒 Parol</label>
+          <input class="inp" type="password" id="lPass" placeholder="••••••" required>
+        </div>
+        <button type="submit" class="btn btn-purple btn-full" style="margin-top:4px;height:46px;font-size:15px">Kirish →</button>
+      </form>
+      <div style="margin:20px 0;height:1px;background:var(--glass-border);position:relative">
+        <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:transparent;padding:0 10px;color:var(--text3);font-size:12px">yoki</span>
+      </div>
+      <button onclick="showRegister()" class="btn btn-ghost btn-full" style="height:42px">Ro'yxatdan o'tish</button>
+      <div class="glass-inner" style="padding:12px 14px;margin-top:16px">
+        <p style="color:var(--text3);font-size:11px;font-weight:600;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Malumotlar</p>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <p style="color:var(--text2);font-size:12px">👑 platforma x-gab tomonidan yaratildi</p>
+          <p style="color:var(--text2);font-size:12px">👩‍💼 manager</p>
+          <p style="color:var(--text2);font-size:12px">hamma huquqlar himoyalangan</p>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function attachLogin(){
+  document.getElementById('loginForm').onsubmit = e => {
+    e.preventDefault();
+    const email = document.getElementById('lEmail').value.trim().toLowerCase();
+    const pass = document.getElementById('lPass').value;
+    const u = users.find(u => u.email.toLowerCase() === email && u.pass === pass);
+    if(!u){ toast('Email yoki parol xato!','error'); return; }
+    if(!u.active && u.role !== 'admin'){ renderPending(u); return; }
+    me = u; render();
+  };
+}
+
+function showRegister(){
+  const app = document.getElementById('app');
+  let roleSelected = null;
+  app.innerHTML = `
+  <div class="min-h-screen flex items-center justify-center p-4 fade-in">
+    <div class="glass w-full max-w-sm p-8">
+      <button onclick="render()" class="btn btn-ghost btn-sm" style="margin-bottom:16px">← Orqaga</button>
+      <div class="text-center" style="margin-bottom:24px">
+        <div style="font-size:42px;margin-bottom:10px">${S.logo}</div>
+        <h2 style="font-size:20px;font-weight:800">Ro'yxatdan o'tish</h2>
+      </div>
+
+      <div id="roleStep">
+        <p style="color:var(--text2);font-size:14px;margin-bottom:14px;text-align:center">Rolingizni tanlang:</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <button onclick="selectRole('student')" class="glass-card" style="padding:16px;cursor:pointer;border:none;text-align:left;display:flex;align-items:center;gap:12px">
+            <span style="font-size:32px">👨‍🎓</span>
+            <div>
+              <div style="font-weight:700;font-size:15px">Test topshiruvchi</div>
+              <div style="color:var(--text3);font-size:12px;margin-top:2px">Testlarni yechish va reyting</div>
+            </div>
+            <span class="badge badge-green" style="margin-left:auto">Darhol</span>
+          </button>
+          <button onclick="selectRole('manager')" class="glass-card" style="padding:16px;cursor:pointer;border:none;text-align:left;display:flex;align-items:center;gap:12px">
+            <span style="font-size:32px">👩‍💼</span>
+            <div>
+              <div style="font-weight:700;font-size:15px">Test tuzuvchi (Menejer)</div>
+              <div style="color:var(--text3);font-size:12px;margin-top:2px">Test yaratish va boshqarish</div>
+            </div>
+            <span class="badge badge-orange" style="margin-left:auto">Tasdiq kerak</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="formStep" style="display:none">
+        <div id="roleInfo" style="display:flex;align-items:center;gap:8px;margin-bottom:18px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid var(--glass-border)"></div>
+        <form id="regForm" style="display:flex;flex-direction:column;gap:12px">
+          <div>
+            <label class="lbl">👤 To'liq ism</label>
+            <input class="inp" id="rName" placeholder="Ism Familiya" required>
+          </div>
+          <div>
+            <label class="lbl">📧 Email</label>
+            <input class="inp" type="email" id="rEmail" placeholder="email@example.com" required>
+          </div>
+          <div>
+            <label class="lbl">📞 Telefon (ixtiyoriy)</label>
+            <input class="inp" type="tel" id="rPhone" placeholder="+998 90 123 45 67">
+          </div>
+          <div>
+            <label class="lbl">💬 Telegram (ixtiyoriy)</label>
+            <input class="inp" id="rTg" placeholder="@username">
+          </div>
+          <div>
+            <label class="lbl">🔒 Parol</label>
+            <input class="inp" type="password" id="rPass" placeholder="Kamida 6 belgi" required>
+          </div>
+          <div id="managerNote" style="display:none;padding:10px 14px;border-radius:12px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3)">
+            <p style="color:#fcd34d;font-size:13px">⚠️ Menejer so'rovingiz adminga yuboriladi. Tasdiqlangandan so'ng kira olasiz.</p>
+          </div>
+          <button type="submit" class="btn btn-purple btn-full" style="height:46px;margin-top:4px">Ro'yxatdan o'tish →</button>
+        </form>
+      </div>
+    </div>
+  </div>`;
+
+  window.selectRole = function(r){
+    roleSelected = r;
+    document.getElementById('roleStep').style.display = 'none';
+    document.getElementById('formStep').style.display = 'block';
+    const icons = {student:'👨‍🎓',manager:'👩‍💼'};
+    const names = {student:'Test topshiruvchi',manager:'Menejer'};
+    document.getElementById('roleInfo').innerHTML = `<span style="font-size:24px">${icons[r]}</span><span style="font-weight:700">${names[r]}</span>`;
+    if(r==='manager') document.getElementById('managerNote').style.display='block';
+  };
+
+  document.getElementById('regForm').onsubmit = e => {
+    e.preventDefault();
+    const name = document.getElementById('rName').value.trim();
+    const email = document.getElementById('rEmail').value.trim().toLowerCase();
+    const phone = document.getElementById('rPhone').value.trim();
+    const tg = document.getElementById('rTg').value.trim();
+    const pass = document.getElementById('rPass').value;
+    if(users.find(u=>u.email.toLowerCase()===email)){ toast('Bu email allaqachon ro\'yxatdan o\'tgan!','error'); return; }
+    if(pass.length < 6){ toast('Parol kamida 6 belgi bo\'lishi kerak!','error'); return; }
+    const newUser = {id:uid(),email,pass,name,role:roleSelected,premium:false,active:roleSelected==='student',score:0,avatar:roleSelected==='student'?'👨‍🎓':'👩‍💼',phone,tg,created:new Date().toISOString(),premiumExpires:null};
+    users.push(newUser);
+    if(roleSelected==='manager'){
+      requests.push({id:uid(),uid:newUser.id,name,email,phone,tg,status:'pending',created:new Date().toISOString()});
+    }
+    save();
+    if(roleSelected==='manager'){
+      renderPendingMsg();
+    } else {
+      me = newUser; render();
+    }
+  };
+}
+
+function renderPending(u){
+  const user = u || me;
+  document.getElementById('app').innerHTML = `
+  <div class="min-h-screen flex items-center justify-center p-4 fade-in">
+    <div class="glass w-full max-w-sm p-8 text-center">
+      <div style="font-size:60px;margin-bottom:16px">⏳</div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:10px">Tasdiqlash kutilmoqda</h2>
+      <p style="color:var(--text2);font-size:14px;line-height:1.7;margin-bottom:24px">Menejerlik so'rovingiz admin tomonidan ko'rib chiqilmoqda. Tasdiqlangandan so'ng kira olasiz.</p>
+      <button onclick="me=null;render()" class="btn btn-ghost btn-full">← Kirish sahifasiga</button>
+    </div>
+  </div>`;
+}
+
+function renderPendingMsg(){
+  document.getElementById('app').innerHTML = `
+  <div class="min-h-screen flex items-center justify-center p-4 fade-in">
+    <div class="glass w-full max-w-sm p-8 text-center">
+      <div style="font-size:60px;margin-bottom:16px">📨</div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:10px">So'rov yuborildi!</h2>
+      <p style="color:var(--text2);font-size:14px;line-height:1.7;margin-bottom:24px">Admin tasdiqlasa, qayta kirishingiz mumkin.</p>
+      <button onclick="me=null;render()" class="btn btn-purple btn-full">Kirish sahifasiga →</button>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// STUDENT PANEL
+// ============================================================
+async function renderStudent(){
+  const app = document.getElementById('app');
+  const myResults = results.filter(r=>r.uid===me.id);
+  const allTests = tests.filter(t=>t.active);
+  const freeTests = allTests.filter(t=>!t.premium);
+  const premTests = allTests.filter(t=>t.premium);
+  const avgScore = myResults.length ? Math.round(myResults.reduce((s,r)=>s+(r.pct||0),0)/myResults.length) : 0;
+  const rank = getUserRank(me.id);
+  const dLeft = daysLeft(me.premiumExpires);
+  const tabs = {
+    tests: renderStudentTests(freeTests, premTests),
+    results: renderStudentResults(myResults),
+    leaderboard: renderLeaderboard(),
+    profile: renderStudentProfile()
+  };
+
+  app.innerHTML = `
+  <div class="fade-in">
+    <!-- Header -->
+    <div class="glass" style="padding:16px 18px;margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#4f46e5);display:flex;align-items:center;justify-content:center;font-size:22px">${me.avatar||'👨‍🎓'}</div>
+          <div>
+            <p style="color:var(--text3);font-size:12px">Salom 👋</p>
+            <h2 style="font-size:17px;font-weight:700">${me.name}</h2>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+          ${me.premium ? `<span class="badge badge-gold">⭐ Premium</span><span style="color:var(--text3);font-size:11px">${dLeft} kun qoldi</span>` : `<button onclick="showPremiumModal()" class="badge badge-gold" style="cursor:pointer;border:none">⭐ Premium</button>`}
+          <button onclick="me=null;render()" class="badge badge-gray" style="cursor:pointer;border:none;font-size:11px">🚪 Chiqish</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        <div class="stat-box"><div class="stat-num" style="color:#a78bfa;font-size:22px">${myResults.length}</div><div class="stat-lbl">Yechilgan</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#34d399;font-size:22px">${allTests.length}</div><div class="stat-lbl">Testlar</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#60a5fa;font-size:22px">${avgScore}%</div><div class="stat-lbl">O'rtacha</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#fcd34d;font-size:22px">${rank}</div><div class="stat-lbl">Reyting</div></div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div id="studentContent">${tabs[studentTab]}</div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="btm-nav">
+    ${[
+      {id:'tests',icon:'📋',lbl:'Testlar'},
+      {id:'results',icon:'📊',lbl:'Natijalar'},
+      {id:'leaderboard',icon:'🏆',lbl:'Reyting'},
+      {id:'profile',icon:'👤',lbl:'Profil'}
+    ].map(t=>`
+      <button onclick="setStudentTab('${t.id}')" class="nav-btn ${studentTab===t.id?'active':''}">
+        <div class="nav-icon-wrap">${t.icon}</div>
+        <span class="nav-lbl">${t.lbl}</span>
+      </button>
+    `).join('')}
+  </nav>`;
+
+  if(studentTab==='results' && myResults.length>0) drawStudentChart(myResults);
+}
+
+function setStudentTab(tab){ studentTab=tab; renderStudent(); }
+
+function renderStudentTests(free, prem){
+  const subFilter = `
+    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none">
+      <button onclick="filterSub('all')" id="fsall" class="btn btn-sm ${!window._curSub||window._curSub==='all'?'btn-purple':'btn-ghost'}" style="flex-shrink:0">Barchasi</button>
+      ${subjects.map(s=>`<button onclick="filterSub('${s.id}')" id="fs${s.id}" class="btn btn-sm ${window._curSub===s.id?'btn-purple':'btn-ghost'}" style="flex-shrink:0">${s.icon} ${s.name}</button>`).join('')}
+    </div>`;
+  
+  const filterFn = t => !window._curSub || window._curSub==='all' || t.sid===window._curSub;
+  const showFree = free.filter(filterFn);
+  const showPrem = prem.filter(filterFn);
+
+  return `
+  <div>${subFilter}
+    ${showFree.length>0?`
+    <p style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">📚 Bepul testlar (${showFree.length})</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">${showFree.map(t=>testCard(t)).join('')}</div>
+    `:''}
+    ${showPrem.length>0?`
+    <p style="font-size:13px;font-weight:700;color:#fcd34d;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">⭐ Premium testlar (${showPrem.length})</p>
+    <div style="display:flex;flex-direction:column;gap:10px">${showPrem.map(t=>testCard(t)).join('')}</div>
+    `:''}
+    ${(showFree.length+showPrem.length)===0?'<div style="text-align:center;padding:48px 0;color:var(--text3)"><div style="font-size:40px;margin-bottom:8px">📭</div><p>Testlar topilmadi</p></div>':''}
+  </div>`;
+}
+
+window.filterSub = function(id){
+  window._curSub = id;
+  const content = document.getElementById('studentContent');
+  if(content){
+    const allTests2 = tests.filter(t=>t.active);
+    content.innerHTML = renderStudentTests(allTests2.filter(t=>!t.premium), allTests2.filter(t=>t.premium));
+    if(studentTab==='results'){
+      const myR = results.filter(r=>r.uid===me.id);
+      content.innerHTML = renderStudentResults(myR);
+    }
+  }
+};
+
+function testCard(test){
+  const sub = getSub(test.sid);
+  const done = results.find(r=>r.uid===me.id && r.tid===test.id);
+  const locked = test.premium && !me.premium;
+  const maxS = calcMaxScore(test);
+  return `
+  <div class="glass-card" style="padding:16px;cursor:${locked?'default':'pointer'};opacity:${locked?.85:1};border-color:${locked?'rgba(255,215,0,0.2)':''}" ${locked?'':'onclick="startTest(\''+test.id+'\')"'}>
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <div style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;background:rgba(255,255,255,0.07);border:1px solid var(--glass-border)">${sub.icon}</div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+          <h3 style="font-size:15px;font-weight:700;line-height:1.3">${test.title}</h3>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+            ${test.premium?'<span class="badge badge-gold">⭐ Premium</span>':'<span class="badge badge-green">Bepul</span>'}
+            ${done?`<span class="badge badge-teal">✓ ${done.pct}%</span>`:''}
+          </div>
+        </div>
+        ${test.desc?`<p style="color:var(--text3);font-size:12px;margin-bottom:8px">${test.desc}</p>`:''}
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+          <span class="badge badge-gray">📋 ${test.questions.length} savol</span>
+          <span class="badge badge-gray">⏱ ${Math.floor(test.time/60)} daq</span>
+          <span class="badge badge-gray">✅ ${test.passPercent||60}% o'tish</span>
+          <span class="badge ${subColors[sub.color]||'badge-gray'}">${sub.name}</span>
+        </div>
+        ${done?`
+          <div class="prog-bar"><div class="prog-fill" style="width:${done.pct}%;background:${done.pct>=70?'linear-gradient(90deg,#10b981,#059669)':done.pct>=50?'linear-gradient(90deg,#f59e0b,#d97706)':'linear-gradient(90deg,#ef4444,#dc2626)'}"></div></div>
+        `:(locked?`
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2)">
+            <span>🔒</span><span style="color:#fcd34d;font-size:13px">Premium obuna kerak</span>
+            <button onclick="event.stopPropagation();showPremiumModal()" class="btn btn-gold btn-xs" style="margin-left:auto">Premium ol</button>
+          </div>
+        `:`<button class="btn btn-purple btn-sm" style="pointer-events:none">Boshlash →</button>`)}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderStudentResults(myResults){
+  if(!myResults.length) return `
+    <div style="text-align:center;padding:48px 0;color:var(--text3)">
+      <div style="font-size:48px;margin-bottom:12px">📊</div>
+      <p style="font-size:15px">Hali birorta test yechmadingiz</p>
+      <button onclick="setStudentTab('tests')" class="btn btn-purple btn-sm" style="margin-top:16px">Testlarni ko'rish</button>
+    </div>`;
+  return `
+    <div>
+      ${myResults.length>=2?`<div class="glass-card" style="padding:14px;margin-bottom:14px"><canvas id="studentChart" height="120"></canvas></div>`:''}
+      <div style="display:flex;flex-direction:column;gap:10px">
+        ${[...myResults].reverse().map(r=>{
+          const test = tests.find(t=>t.id===r.tid);
+          const sub = test?getSub(test.sid):{icon:'📋',name:'Test'};
+          const color = r.pct>=70?'#34d399':r.pct>=50?'#fbbf24':'#f87171';
+          return `
+          <div class="glass-card" style="padding:14px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+              <div style="display:flex;gap:10px;align-items:center">
+                <span style="font-size:26px">${sub.icon}</span>
+                <div>
+                  <h3 style="font-size:14px;font-weight:700">${test?.title||'Test'}</h3>
+                  <p style="color:var(--text3);font-size:12px">${fmtDate(r.completed)}</p>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:22px;font-weight:800;color:${color}">${r.pct}%</div>
+                <div style="color:var(--text3);font-size:11px">${r.score}/${r.maxScore} ball</div>
+              </div>
+            </div>
+            <div class="prog-bar"><div class="prog-fill" style="width:${r.pct}%;background:${r.pct>=70?'linear-gradient(90deg,#10b981,#059669)':r.pct>=50?'linear-gradient(90deg,#f59e0b,#d97706)':'linear-gradient(90deg,#ef4444,#dc2626)'}"></div></div>
+            <div style="display:flex;gap:6px;margin-top:8px">
+              <span class="badge ${r.pct>=(test?.passPercent||60)?'badge-green':'badge-red'}">${r.pct>=(test?.passPercent||60)?'✓ O\'tdi':'✗ O\'tmadi'}</span>
+              <span class="badge badge-gray">⏱ ${Math.floor((r.timeTaken||0)/60)}:${String((r.timeTaken||0)%60).padStart(2,'0')}</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function drawStudentChart(myResults){
+  setTimeout(()=>{
+    const ctx = document.getElementById('studentChart')?.getContext('2d');
+    if(!ctx) return;
+    const last8 = [...myResults].slice(-8);
+    if(chartInst) chartInst.destroy();
+    chartInst = new Chart(ctx,{
+      type:'line',
+      data:{
+        labels:last8.map(r=>{const t=tests.find(t2=>t2.id===r.tid);return t?t.title.slice(0,8)+'...':'Test'}),
+        datasets:[{label:'Natija (%)',data:last8.map(r=>r.pct),borderColor:'#a78bfa',backgroundColor:'rgba(167,139,250,0.1)',tension:.4,fill:true,pointBackgroundColor:'#a78bfa',pointRadius:4}]
+      },
+      options:{responsive:true,plugins:{legend:{labels:{color:'rgba(255,255,255,0.7)',font:{size:12}}}},scales:{y:{beginAtZero:true,max:100,grid:{color:'rgba(255,255,255,0.08)'},ticks:{color:'rgba(255,255,255,0.5)',font:{size:11}}},x:{grid:{color:'rgba(255,255,255,0.08)'},ticks:{color:'rgba(255,255,255,0.5)',font:{size:10},maxRotation:0}}}}
+    });
+  },100);
+}
+
+function renderLeaderboard(){
+  const ranked = [...users].filter(u=>u.role==='student').sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,20);
+  const myRank = getUserRank(me.id);
+  return `
+  <div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px">
+      <div class="stat-box"><div class="stat-num" style="color:#fcd34d;font-size:22px">${myRank}</div><div class="stat-lbl">Mening o'rnim</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#a78bfa;font-size:22px">${me.score||0}</div><div class="stat-lbl">Jami ball</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#34d399;font-size:22px">${results.filter(r=>r.uid===me.id).length}</div><div class="stat-lbl">Testlar</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      ${ranked.map((u,i)=>`
+        <div class="rank-row ${u.id===me.id?'me':''}">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:18px;font-weight:800;width:28px;color:${i===0?'#fbbf24':i===1?'#d1d5db':i===2?'#f97316':'rgba(255,255,255,0.4)'}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</span>
+            <span style="font-size:20px">${u.avatar||'👨‍🎓'}</span>
+            <div>
+              <span style="font-weight:600;font-size:14px">${u.name}</span>
+              ${u.id===me.id?'<span class="badge badge-purple" style="margin-left:6px;font-size:10px">Siz</span>':''}
+              ${u.premium?'<span class="badge badge-gold" style="margin-left:4px;font-size:10px">⭐</span>':''}
+            </div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700;font-size:15px">${u.score||0}</div>
+            <div style="color:var(--text3);font-size:11px">ball</div>
+          </div>
+        </div>
+      `).join('')}
+      ${ranked.length===0?'<div style="text-align:center;padding:32px;color:var(--text3)">Hali ma\'lumot yo\'q</div>':''}
+    </div>
+  </div>`;
+}
+
+function renderStudentProfile(){
+  return `
+  <div>
+    <div class="glass" style="padding:22px;margin-bottom:14px;text-align:center">
+      <div style="width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#4f46e5);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px">${me.avatar||'👨‍🎓'}</div>
+      <h2 style="font-size:20px;font-weight:800;margin-bottom:4px">${me.name}</h2>
+      <p style="color:var(--text3);font-size:13px">${me.email}</p>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+        <span class="badge badge-gray">👨‍🎓 O'quvchi</span>
+        ${me.premium?`<span class="badge badge-gold">⭐ Premium (${daysLeft(me.premiumExpires)} kun)</span>`:''}
+      </div>
+    </div>
+    ${me.phone||me.tg?`
+    <div class="glass-card" style="padding:16px;margin-bottom:14px">
+      ${me.phone?`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--glass-border)"><span style="color:var(--text2);font-size:14px">📞 Telefon</span><span style="font-size:14px">${me.phone}</span></div>`:''}
+      ${me.tg?`<div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--text2);font-size:14px">💬 Telegram</span><span style="font-size:14px">${me.tg}</span></div>`:''}
+    </div>`:''}
+    ${!me.premium?`
+    <div style="padding:18px;border-radius:18px;background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(249,115,22,0.08));border:1px solid rgba(245,158,11,0.25);margin-bottom:14px">
+      <div style="font-size:28px;margin-bottom:8px">⭐</div>
+      <h3 style="font-size:16px;font-weight:700;color:#fcd34d;margin-bottom:6px">Premium obuna</h3>
+      <p style="color:var(--text2);font-size:13px;line-height:1.6;margin-bottom:14px">Barcha premium testlardan foydalaning, yuqori ball to'plang!</p>
+      <button onclick="showPremiumModal()" class="btn btn-gold btn-full">⭐ Premium olish — ${fmt(S.premiumPrice)} ${S.currency}</button>
+    </div>`:''}
+    <button onclick="editProfile()" class="btn btn-ghost btn-full" style="margin-bottom:10px;height:44px">✏️ Profilni tahrirlash</button>
+    <button onclick="me=null;render()" class="btn btn-red btn-full" style="height:44px">🚪 Chiqish</button>
+  </div>`;
+}
+
+// ============================================================
+// TEST TAKING
+// ============================================================
+function startTest(testId){
+  const test = tests.find(t=>t.id===testId);
+  if(!test) return;
+  if(test.premium && !me.premium){ showPremiumModal(); return; }
+  curTest = {...test, cidx:0};
+  userAnswers = new Array(test.questions.length).fill(undefined);
+  timeLeft = test.time;
+  renderTestView();
+  startTimer();
+}
+
+function startTimer(){
+  stopTimer();
+  timerInt = setInterval(()=>{
+    if(timeLeft<=0){ stopTimer(); doSubmit(true); return; }
+    timeLeft--;
+    const el = document.getElementById('timerDisp');
+    if(el){ el.textContent = fmtTime(timeLeft); el.parentElement.className = 'timer-box'+(timeLeft<60?' timer-warn':''); }
+  },1000);
+}
+
+function stopTimer(){ if(timerInt){ clearInterval(timerInt); timerInt=null; } }
+
+function renderTestView(){
+  if(!curTest) return;
+  const q = curTest.questions[curTest.cidx];
+  const total = curTest.questions.length;
+  const answered = userAnswers.filter(a=>a!==undefined).length;
+  const pct = ((curTest.cidx+1)/total)*100;
+  const app = document.getElementById('app');
+  app.innerHTML = `
+  <div style="min-height:100vh;display:flex;flex-direction:column">
+    <!-- Top bar -->
+    <div class="glass" style="padding:14px 16px;margin-bottom:14px;border-radius:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div>
+          <p style="color:var(--text3);font-size:11px;font-weight:600;text-transform:uppercase">${getSub(curTest.sid).icon} ${getSub(curTest.sid).name}</p>
+          <p style="font-weight:700;font-size:15px">${curTest.title}</p>
+        </div>
+        <div class="timer-box" id="timerWrap"><span id="timerDisp">${fmtTime(timeLeft)}</span></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:12px;color:var(--text3)">${curTest.cidx+1} / ${total}</span>
+        <span style="font-size:12px;color:var(--text3)">✅ ${answered} javob</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+    </div>
+
+    <!-- Question -->
+    <div class="glass-card" style="padding:18px;margin-bottom:12px">
+      <div style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);margin-bottom:12px">
+        <span style="font-size:12px;color:#c4b5fd;font-weight:600">Savol ${curTest.cidx+1}</span>
+      </div>
+      <p style="font-size:16px;font-weight:600;line-height:1.6">${q.text}</p>
+    </div>
+
+    <!-- Options -->
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+      ${q.opts.map((opt,i)=>`
+        <div class="ans-opt ${userAnswers[curTest.cidx]===i?'selected':''}" onclick="selectAns(${i})">
+          <div class="ans-letter">${String.fromCharCode(65+i)}</div>
+          <span style="font-size:14px;line-height:1.4">${opt}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Question pills -->
+    <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px">
+      ${curTest.questions.map((_,i)=>`
+        <button onclick="goToQ(${i})" class="q-pill ${i===curTest.cidx?'current':userAnswers[i]!==undefined?'answered':'empty'}">${i+1}</button>
+      `).join('')}
+    </div>
+
+    <!-- Nav buttons -->
+    <div style="display:flex;gap:10px;margin-top:auto">
+      ${curTest.cidx>0?`<button onclick="prevQ()" class="btn btn-ghost" style="flex:1">← Oldingi</button>`:''}
+      ${curTest.cidx<total-1
+        ?`<button onclick="nextQ()" class="btn btn-purple" style="flex:2">Keyingi →</button>`
+        :`<button onclick="submitConfirm()" class="btn btn-green" style="flex:2">✅ Yakunlash</button>`
+      }
+    </div>
+    <p style="text-align:center;color:var(--text3);font-size:12px;margin-top:8px">Chiqish: <button onclick="quitTest()" style="background:none;border:none;color:#f87171;cursor:pointer;font-size:12px;text-decoration:underline">Testni tark etish</button></p>
+  </div>`;
+}
+
+window.selectAns = function(i){ userAnswers[curTest.cidx]=i; renderTestView(); startTimer(); };
+window.nextQ = function(){ curTest.cidx++; renderTestView(); };
+window.prevQ = function(){ curTest.cidx--; renderTestView(); };
+window.goToQ = function(i){ curTest.cidx=i; renderTestView(); };
+window.quitTest = function(){ if(confirm2('Testni tark etasizmi? Natijalar saqlanmaydi.')){ stopTimer(); curTest=null; renderStudent(); } };
+window.submitConfirm = function(){
+  const unanswered = userAnswers.filter(a=>a===undefined).length;
+  if(unanswered>0){ if(!confirm2(`${unanswered} ta savol javobsiz. Baribir yakunlaymizmi?`)) return; }
+  doSubmit();
+};
+
+function doSubmit(auto=false){
+  stopTimer();
+  if(!curTest) return;
+  const qs = curTest.questions;
+  let score=0, maxScore=0;
+  const answers = qs.map((q,i)=>{
+    const ua = userAnswers[i];
+    const correct = ua===q.ans;
+    if(correct) score+=q.pts||1;
+    maxScore+=q.pts||1;
+    return {qid:q.id,userAns:ua,correct:q.ans,isCorrect:correct};
+  });
+  const pct = maxScore>0?Math.round(score/maxScore*100):0;
+  const passed = pct>=(curTest.passPercent||60);
+  const result = {
+    id:uid(), uid:me.id, tid:curTest.id,
+    score, maxScore, pct, passed, answers,
+    timeTaken:curTest.time-timeLeft,
+    completed:new Date().toISOString()
+  };
+  results.push(result);
+  updateScore(me.id);
+  me = users.find(u=>u.id===me.id);
+  save();
+  renderResult(result, curTest);
+  curTest = null;
+}
+
+function renderResult(result, test){
+  const sub = getSub(test.sid);
+  const passed = result.passed;
+  const emoji = passed?(result.pct>=90?'🏆':result.pct>=75?'🌟':'✅'):'😔';
+  const color = passed?'#34d399':'#f87171';
+  const mins = Math.floor((result.timeTaken||0)/60);
+  const secs = (result.timeTaken||0)%60;
+  const app = document.getElementById('app');
+  app.innerHTML = `
+  <div class="fade-in" style="padding-bottom:24px">
+    <div class="glass" style="padding:28px;text-align:center;margin-bottom:14px">
+      <div style="font-size:64px;margin-bottom:12px">${emoji}</div>
+      <h2 style="font-size:22px;font-weight:800;color:${color};margin-bottom:6px">${passed?'Tabriklaymiz!':'Keyingi safar!'}</h2>
+      <p style="color:var(--text2);font-size:14px;margin-bottom:22px">${sub.icon} ${test.title}</p>
+
+      <!-- Result circle -->
+      <div class="result-ring" style="margin-bottom:22px">
+        <svg viewBox="0 0 130 130" width="130" height="130">
+          <circle cx="65" cy="65" r="58" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10"/>
+          <circle cx="65" cy="65" r="58" fill="none" stroke="${color}" stroke-width="10"
+            stroke-dasharray="${2*Math.PI*58}" stroke-dashoffset="${2*Math.PI*58*(1-result.pct/100)}"
+            stroke-linecap="round" style="transition:stroke-dashoffset 1s ease"/>
+        </svg>
+        <div class="result-center">
+          <span style="font-size:26px;font-weight:900;color:${color}">${result.pct}%</span>
+          <span style="font-size:11px;color:var(--text3)">natija</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px">
+        <div class="stat-box"><div class="stat-num" style="color:#34d399;font-size:22px">${result.score}</div><div class="stat-lbl">To'g'ri</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#f87171;font-size:22px">${result.maxScore-result.score}</div><div class="stat-lbl">Noto'g'ri</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#a78bfa;font-size:22px">${result.maxScore}</div><div class="stat-lbl">Jami</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#60a5fa;font-size:22px">${mins}:${String(secs).padStart(2,'0')}</div><div class="stat-lbl">Vaqt</div></div>
+      </div>
+
+      <div style="padding:12px 14px;border-radius:12px;background:${passed?'rgba(52,211,153,0.1)':'rgba(248,113,113,0.1)'};border:1px solid ${passed?'rgba(52,211,153,0.25)':'rgba(248,113,113,0.25)'};font-size:13px;color:${color};margin-bottom:18px">
+        ${passed?`O'tish ballidan ${result.pct-(test.passPercent||60)}% yuqori!`:`O'tish uchun ${test.passPercent||60}% kerak edi`}
+      </div>
+
+      <div style="display:flex;gap:10px">
+        <button onclick="studentTab='tests';renderStudent()" class="btn btn-ghost" style="flex:1">🏠 Bosh sahifa</button>
+        <button onclick="startTest('${test.id}')" class="btn btn-purple" style="flex:1">🔄 Qayta urinish</button>
+      </div>
+    </div>
+
+    <!-- Answers review -->
+    <div class="glass-card" style="padding:16px">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:12px">📋 Javoblar sharhi</h3>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        ${result.answers.map((a,i)=>`
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:${a.isCorrect?'rgba(52,211,153,0.08)':'rgba(248,113,113,0.08)'};border:1px solid ${a.isCorrect?'rgba(52,211,153,0.2)':'rgba(248,113,113,0.2)'}">
+            <span>${a.isCorrect?'✅':'❌'}</span>
+            <span style="color:var(--text2);font-size:13px;flex:1">Savol ${i+1}</span>
+            <div style="display:flex;gap:6px">
+              <span class="badge badge-gray" style="font-size:11px">Siz: ${a.userAns!==undefined?String.fromCharCode(65+a.userAns):'—'}</span>
+              ${!a.isCorrect?`<span class="badge badge-green" style="font-size:11px">✓ ${String.fromCharCode(65+a.correct)}</span>`:''}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// PREMIUM MODAL
+// ============================================================
+function showPremiumModal(){
+  const html = `
+  <div id="premModal" class="modal" onclick="if(event.target===this)closePremModal()">
+    <div class="modal-sheet">
+      <div class="modal-handle" onclick="closePremModal()"></div>
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:48px;margin-bottom:10px">⭐</div>
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:6px">Premium a'zolik</h2>
+        <p style="color:var(--text2);font-size:14px">1 oy davomida barcha imtiyozlardan foydalaning</p>
+      </div>
+      <div style="padding:16px;border-radius:16px;background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(249,115,22,0.1));border:1px solid rgba(245,158,11,0.3);text-align:center;margin-bottom:16px">
+        <div style="font-size:28px;font-weight:900;color:#fcd34d">${fmt(S.premiumPrice)} ${S.currency}</div>
+        <div style="color:var(--text2);font-size:13px">1 oylik premium a'zolik</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px">
+        ${['Barcha premium testlar','Yuqori ball to\'plash','TOP reytingda yer','Maxsus sertifikat'].map(f=>`
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.15)">
+            <span style="color:#34d399">✓</span><span style="font-size:14px">${f}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="glass-inner" style="padding:14px;margin-bottom:16px">
+        <p style="color:var(--text2);font-size:13px;font-weight:600;margin-bottom:8px">📞 To'lov ma'lumotlari:</p>
+        <p style="font-size:14px;margin-bottom:4px">📱 <strong>${S.payPhone}</strong></p>
+        <p style="font-size:14px;margin-bottom:8px">💬 <strong>${S.payTg}</strong></p>
+        <p style="color:var(--text3);font-size:12px;line-height:1.5">${S.payNote}</p>
+      </div>
+      <form id="premForm" style="display:flex;flex-direction:column;gap:10px">
+        <input class="inp" id="pmPhone" type="tel" placeholder="Telefon raqamingiz" value="${me.phone||''}">
+        <input class="inp" id="pmTg" placeholder="Telegram username (@username)" value="${me.tg||''}">
+        <textarea class="inp" id="pmNote" rows="2" placeholder="To'lov haqida izoh (ixtiyoriy)"></textarea>
+        <button type="submit" class="btn btn-gold btn-full" style="height:46px">📤 So'rov yuborish</button>
+      </form>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+  document.getElementById('premForm').onsubmit = e => {
+    e.preventDefault();
+    const phone = document.getElementById('pmPhone').value;
+    const tg = document.getElementById('pmTg').value;
+    if(!phone){ toast('Telefon raqam kiriting!','error'); return; }
+    const u = users.find(u=>u.id===me.id);
+    if(u){ u.phone=phone; u.tg=tg; me.phone=phone; me.tg=tg; }
+    payments.push({id:uid(),uid:me.id,name:me.name,phone,tg,note:document.getElementById('pmNote').value,amount:S.premiumPrice,status:'pending',created:new Date().toISOString()});
+    save(); closePremModal();
+    toast('So\'rovingiz adminga yuborildi! Tez orada bog\'lanishadi.','info',5000);
+  };
+}
+window.closePremModal = function(){ document.getElementById('premModal')?.remove(); };
+
+// ============================================================
+// MANAGER PANEL
+// ============================================================
+function renderManager(){
+  const myTests = tests.filter(t=>t.createdBy===me.id);
+  const tabs = {
+    tests: renderManagerTests(myTests),
+    create: renderManagerCreate(),
+    profile: renderManagerProfile()
+  };
+  return `
+  <div class="fade-in">
+    <div class="glass" style="padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#0d9488,#0891b2);display:flex;align-items:center;justify-content:center;font-size:20px">👩‍💼</div>
+        <div>
+          <p style="color:var(--text3);font-size:11px">Menejer panel</p>
+          <h2 style="font-size:15px;font-weight:700">${me.name}</h2>
+        </div>
+      </div>
+      <button onclick="me=null;render()" class="btn btn-ghost btn-sm">🚪</button>
+    </div>
+    <div id="manContent">${tabs[managerTab]}</div>
+  </div>
+
+  <nav class="btm-nav">
+    ${[
+      {id:'tests',icon:'📋',lbl:'Testlarim'},
+      {id:'create',icon:'➕',lbl:'Yangi test'},
+      {id:'profile',icon:'👤',lbl:'Profil'}
+    ].map(t=>`
+      <button onclick="setManTab('${t.id}')" class="nav-btn ${managerTab===t.id?'active':''}">
+        <div class="nav-icon-wrap">${t.icon}</div>
+        <span class="nav-lbl">${t.lbl}</span>
+      </button>
+    `).join('')}
+  </nav>`;
+}
+
+window.setManTab = function(tab){ managerTab=tab; document.getElementById('app').innerHTML=renderManager(); };
+
+function renderManagerTests(myTests){
+  const totalQ = myTests.reduce((s,t)=>s+t.questions.length,0);
+  return `
+  <div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px">
+      <div class="stat-box"><div class="stat-num" style="color:#a78bfa;font-size:22px">${myTests.length}</div><div class="stat-lbl">Testlar</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#34d399;font-size:22px">${totalQ}</div><div class="stat-lbl">Savollar</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:#60a5fa;font-size:22px">${results.filter(r=>myTests.find(t=>t.id===r.tid)).length}</div><div class="stat-lbl">Natijalar</div></div>
+    </div>
+    ${myTests.length===0?`<div style="text-align:center;padding:48px 0;color:var(--text3)"><div style="font-size:40px;margin-bottom:8px">📝</div><p>Hali testlar yo'q</p><button onclick="setManTab('create')" class="btn btn-purple btn-sm" style="margin-top:14px">+ Yaratish</button></div>`:
+    `<div style="display:flex;flex-direction:column;gap:10px">
+      ${myTests.map(t=>{
+        const sub=getSub(t.sid);
+        const testResults=results.filter(r=>r.tid===t.id);
+        return `
+        <div class="glass-card" style="padding:16px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+            <div style="display:flex;gap:10px;align-items:center">
+              <span style="font-size:26px">${sub.icon}</span>
+              <div>
+                <h3 style="font-size:15px;font-weight:700">${t.title}</h3>
+                <p style="color:var(--text3);font-size:12px">${sub.name} • ${t.questions.length} savol</p>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+              ${t.premium?'<span class="badge badge-gold">⭐ Premium</span>':'<span class="badge badge-green">Bepul</span>'}
+              ${t.active?'<span class="badge badge-green">● Faol</span>':'<span class="badge badge-red">● Nofaol</span>'}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
+            <span class="badge badge-gray">⏱ ${Math.floor(t.time/60)} daq</span>
+            <span class="badge badge-gray">✅ ${t.passPercent||60}%</span>
+            <span class="badge badge-gray">📊 ${testResults.length} natija</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button onclick="openQEditor('${t.id}')" class="btn btn-purple btn-sm" style="flex:1">📝 Savollar (${t.questions.length})</button>
+            <button onclick="openTestSettings('${t.id}')" class="btn btn-ghost btn-sm" style="flex:1">⚙️ Sozlamalar</button>
+            <button onclick="manDeleteTest('${t.id}')" class="btn btn-red btn-icon">🗑</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`}
+  </div>`;
+}
+
+window.manDeleteTest = function(id){
+  if(!confirm2('Testni o\'chirasizmi? Barcha savollar ham o\'chadi.')) return;
+  tests = tests.filter(t=>t.id!==id);
+  save(); toast('Test o\'chirildi!');
+  document.getElementById('app').innerHTML = renderManager();
+};
+
+function renderManagerCreate(){
+  return `
+  <div class="glass-card" style="padding:20px">
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:18px">➕ Yangi test yaratish</h3>
+    <form id="manCreateForm" style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <label class="lbl">Test nomi *</label>
+        <input class="inp" id="mcTitle" placeholder="Masalan: Matematika 7-sinf" required>
+      </div>
+      <div>
+        <label class="lbl">Fan *</label>
+        <select class="inp" id="mcSubject">
+          ${subjects.map(s=>`<option value="${s.id}">${s.icon} ${s.name}</option>`).join('')}
+        </select>
+      </div>
+      <div>
+        <label class="lbl">Tavsif</label>
+        <textarea class="inp" id="mcDesc" placeholder="Test haqida qisqacha..." rows="2"></textarea>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="lbl">⏱ Vaqt (daqiqa)</label>
+          <input class="inp" type="number" id="mcTime" value="30" min="5" max="180">
+        </div>
+        <div>
+          <label class="lbl">✅ O'tish (%)</label>
+          <input class="inp" type="number" id="mcPass" value="60" min="10" max="100">
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:12px 14px;border-radius:12px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2)" id="premToggle">
+        <label class="switch"><input type="checkbox" id="mcPrem"><span class="slider"></span></label>
+        <div>
+          <div style="font-size:14px;font-weight:600">⭐ Premium test</div>
+          <div style="font-size:12px;color:var(--text3)">Faqat premium foydalanuvchilar uchun</div>
+        </div>
+      </label>
+      <button type="submit" class="btn btn-purple btn-full" style="height:46px">Test yaratish →</button>
+    </form>
+  </div>`;
+}
+
+function attachManagerCreate(){
+  const form = document.getElementById('manCreateForm');
+  if(!form) return;
+  form.onsubmit = e => {
+    e.preventDefault();
+    const newTest = {
+      id:uid(), title:document.getElementById('mcTitle').value,
+      sid:document.getElementById('mcSubject').value,
+      desc:document.getElementById('mcDesc').value,
+      time:parseInt(document.getElementById('mcTime').value)*60,
+      passPercent:parseInt(document.getElementById('mcPass').value),
+      premium:document.getElementById('mcPrem').checked,
+      active:true, createdBy:me.id, created:new Date().toISOString(), questions:[]
+    };
+    tests.push(newTest); save();
+    toast('Test yaratildi! Endi savollar qo\'shing.','info');
+    managerTab='tests';
+    document.getElementById('app').innerHTML=renderManager();
+    setTimeout(()=>openQEditor(newTest.id),200);
+  };
+}
+
+function renderManagerProfile(){
+  return `
+  <div>
+    <div class="glass" style="padding:22px;margin-bottom:14px;text-align:center">
+      <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#0d9488,#0891b2);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px">👩‍💼</div>
+      <h2 style="font-size:18px;font-weight:800;margin-bottom:4px">${me.name}</h2>
+      <p style="color:var(--text3);font-size:13px;margin-bottom:8px">${me.email}</p>
+      <span class="badge badge-teal">👩‍💼 Menejer</span>
+    </div>
+    <button onclick="editProfile()" class="btn btn-ghost btn-full" style="margin-bottom:10px;height:44px">✏️ Profilni tahrirlash</button>
+    <button onclick="me=null;render()" class="btn btn-red btn-full" style="height:44px">🚪 Chiqish</button>
+  </div>`;
+}
+
+// Q-EDITOR
+function openQEditor(testId){
+  editTest = tests.find(t=>t.id===testId);
+  if(!editTest) return;
+  const app = document.getElementById('app');
+  app.innerHTML = renderQEditor();
+}
+
+function renderQEditor(){
+  return `
+  <div class="fade-in">
+    <div class="glass" style="padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
+      <button onclick="document.getElementById('app').innerHTML=renderManager()" class="btn btn-ghost btn-sm">← Orqaga</button>
+      <div>
+        <h2 style="font-size:15px;font-weight:700">${editTest.title}</h2>
+        <p style="color:var(--text3);font-size:12px">${editTest.questions.length} ta savol</p>
+      </div>
+      <button onclick="showQModal()" class="btn btn-purple btn-sm" style="margin-left:auto">+ Savol</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px">
+      ${editTest.questions.length===0?`<div style="text-align:center;padding:40px;color:var(--text3)"><div style="font-size:36px;margin-bottom:8px">📋</div><p>Savollar yo'q. Yangi savol qo'shing!</p></div>`:
+      editTest.questions.map((q,i)=>`
+        <div class="glass-card" style="padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px">
+            <div style="display:flex;gap:8px;flex:1">
+              <span style="font-size:12px;color:var(--text3);font-weight:700;flex-shrink:0;padding-top:2px">${i+1}.</span>
+              <p style="font-size:14px;font-weight:600;line-height:1.4">${q.text}</p>
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0">
+              <button onclick="showQModal(${i})" class="btn btn-ghost btn-xs">✏️</button>
+              <button onclick="delQ(${i})" class="btn btn-red btn-xs">🗑</button>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            ${q.opts.map((o,oi)=>`
+              <span style="padding:4px 10px;border-radius:8px;font-size:12px;background:${oi===q.ans?'rgba(52,211,153,0.15)':'rgba(255,255,255,0.06)'};border:1px solid ${oi===q.ans?'rgba(52,211,153,0.3)':'var(--glass-border)'};color:${oi===q.ans?'#34d399':'var(--text2)'}">
+                ${String.fromCharCode(65+oi)}) ${o} ${oi===q.ans?'✓':''}
+              </span>
+            `).join('')}
+          </div>
+          <div style="margin-top:8px"><span class="badge badge-gray">💎 ${q.pts||1} ball</span></div>
+        </div>
+      `).join('')}
+    </div>
+
+    <button onclick="showQModal()" class="btn btn-purple btn-full" style="height:46px">+ Savol qo'shish</button>
+  </div>`;
+}
+
+window.delQ = function(i){
+  if(!confirm2('Bu savolni o\'chirasizmi?')) return;
+  editTest.questions.splice(i,1);
+  const t = tests.find(t=>t.id===editTest.id);
+  if(t) t.questions = editTest.questions;
+  save(); toast('Savol o\'chirildi!');
+  document.getElementById('app').innerHTML = renderQEditor();
+};
+
+function showQModal(qIdx=null){
+  editQIdx = qIdx;
+  const q = qIdx!==null?editTest.questions[qIdx]:null;
+  const html = `
+  <div id="qModal" class="modal modal-center" onclick="if(event.target===this)closeQModal()">
+    <div class="modal-box" style="max-height:85vh;overflow-y:auto">
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:18px">${q?'Savolni tahrirlash':'Yangi savol'}</h3>
+      <form id="qForm" style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <label class="lbl">Savol matni *</label>
+          <textarea class="inp" id="qText" rows="3" placeholder="Savol..." required>${q?q.text:''}</textarea>
+        </div>
+        ${['A','B','C','D'].map((l,i)=>`
+          <div>
+            <label class="lbl">${l} variant *</label>
+            <input class="inp" id="opt${i}" placeholder="${l} javob" value="${q?q.opts[i]:''}" required>
+          </div>
+        `).join('')}
+        <div>
+          <label class="lbl">✅ To'g'ri javob</label>
+          <select class="inp" id="qAns">
+            ${['A','B','C','D'].map((l,i)=>`<option value="${i}" ${q&&q.ans===i?'selected':''}>${l} variant</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label class="lbl">💎 Ball</label>
+          <input class="inp" type="number" id="qPts" min="1" max="10" value="${q?q.pts:1}">
+        </div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button type="button" onclick="closeQModal()" class="btn btn-ghost" style="flex:1">Bekor</button>
+          <button type="submit" class="btn btn-purple" style="flex:2">✓ Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+  document.getElementById('qForm').onsubmit = e => {
+    e.preventDefault();
+    const newQ = {
+      id:uid(), text:document.getElementById('qText').value,
+      opts:[0,1,2,3].map(i=>document.getElementById('opt'+i).value),
+      ans:parseInt(document.getElementById('qAns').value),
+      pts:parseInt(document.getElementById('qPts').value)||1
+    };
+    if(editQIdx!==null) editTest.questions[editQIdx]=newQ;
+    else editTest.questions.push(newQ);
+    const t = tests.find(t=>t.id===editTest.id);
+    if(t) t.questions = editTest.questions;
+    save(); closeQModal(); toast('Savol saqlandi!');
+    document.getElementById('app').innerHTML = renderQEditor();
+  };
+}
+window.closeQModal = function(){ document.getElementById('qModal')?.remove(); };
+
+function openTestSettings(testId){
+  const test = tests.find(t=>t.id===testId);
+  if(!test) return;
+  const html = `
+  <div id="tsModal" class="modal modal-center" onclick="if(event.target===this)closeTS()">
+    <div class="modal-box">
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:18px">⚙️ Test sozlamalari</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div><label class="lbl">Test nomi</label><input class="inp" id="tsTitle" value="${test.title}"></div>
+        <div><label class="lbl">Fan</label><select class="inp" id="tsSub">${subjects.map(s=>`<option value="${s.id}" ${test.sid===s.id?'selected':''}>${s.icon} ${s.name}</option>`).join('')}</select></div>
+        <div><label class="lbl">Tavsif</label><textarea class="inp" id="tsDesc" rows="2">${test.desc||''}</textarea></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div><label class="lbl">Vaqt (daqiqa)</label><input class="inp" type="number" id="tsTime" value="${Math.floor(test.time/60)}"></div>
+          <div><label class="lbl">O'tish (%)</label><input class="inp" type="number" id="tsPass" value="${test.passPercent||60}"></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+          <label class="switch"><input type="checkbox" id="tsPrem" ${test.premium?'checked':''}><span class="slider"></span></label>
+          <span>⭐ Premium test</span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+          <label class="switch"><input type="checkbox" id="tsActive" ${test.active?'checked':''}><span class="slider"></span></label>
+          <span>● Test faol</span>
+        </label>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button onclick="closeTS()" class="btn btn-ghost" style="flex:1">Bekor</button>
+          <button onclick="saveTS('${test.id}')" class="btn btn-purple" style="flex:2">✓ Saqlash</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+window.closeTS = function(){ document.getElementById('tsModal')?.remove(); };
+window.saveTS = function(id){
+  const t = tests.find(t=>t.id===id);
+  if(!t) return;
+  t.title = document.getElementById('tsTitle').value;
+  t.sid = document.getElementById('tsSub').value;
+  t.desc = document.getElementById('tsDesc').value;
+  t.time = parseInt(document.getElementById('tsTime').value)*60;
+  t.passPercent = parseInt(document.getElementById('tsPass').value);
+  t.premium = document.getElementById('tsPrem').checked;
+  t.active = document.getElementById('tsActive').checked;
+  save(); closeTS(); toast('Saqlandi!');
+  document.getElementById('app').innerHTML = renderManager();
+};
+
+// ============================================================
+// ADMIN PANEL
+// ============================================================
+function renderAdmin(){
+  const pending = getPendingCount();
+  const tabs = {
+    dash: renderAdminDash(),
+    users: renderAdminUsers(),
+    tests: renderAdminTests(),
+    requests: renderAdminRequests(),
+    payments: renderAdminPayments(),
+    settings: renderAdminSettings()
+  };
+  return `
+  <div class="fade-in">
+    <div class="glass" style="padding:14px 16px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#7c3aed,#6d28d9);display:flex;align-items:center;justify-content:center;font-size:20px">👑</div>
+          <div>
+            <p style="color:var(--text3);font-size:11px">Admin panel</p>
+            <h2 style="font-size:15px;font-weight:700">${me.name}</h2>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          ${pending>0?`<span class="badge badge-orange" style="position:relative">⚠️ ${pending} yangi</span>`:''}
+          <button onclick="me=null;render()" class="btn btn-ghost btn-sm">🚪</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;overflow-x:auto;scrollbar-width:none">
+        ${[
+          {id:'dash',lbl:'📊'},
+          {id:'users',lbl:`👥`},
+          {id:'tests',lbl:`📋`},
+          {id:'requests',lbl:`📨${requests.filter(r=>r.status==='pending').length>0?'🔴':''}`},
+          {id:'payments',lbl:`💰${payments.filter(p=>p.status==='pending').length>0?'🔴':''}`},
+          {id:'settings',lbl:'⚙️'}
+        ].map(t=>`<button onclick="setAdminTab('${t.id}')" class="tab-btn ${adminTab===t.id?'active':''}" style="flex-shrink:0;min-width:44px">${t.lbl}</button>`).join('')}
+      </div>
+    </div>
+    <div id="adminContent">${tabs[adminTab]}</div>
+  </div>
+
+  <nav class="btm-nav">
+    ${[
+      {id:'dash',icon:'📊',lbl:'Panel'},
+      {id:'users',icon:'👥',lbl:'Users'},
+      {id:'requests',icon:'📨',lbl:'So\'rovlar'},
+      {id:'payments',icon:'💰',lbl:'To\'lovlar'},
+      {id:'settings',icon:'⚙️',lbl:'Sozlama'}
+    ].map(t=>`
+      <button onclick="setAdminTab('${t.id}')" class="nav-btn ${adminTab===t.id?'active':''}">
+        <div class="nav-icon-wrap" style="position:relative">${t.icon}${(t.id==='requests'&&requests.filter(r=>r.status==='pending').length>0)||(t.id==='payments'&&payments.filter(p=>p.status==='pending').length>0)?'<div class="notif-dot"></div>':''}</div>
+        <span class="nav-lbl">${t.lbl}</span>
+      </button>
+    `).join('')}
+  </nav>`;
+}
+
+function attachAdmin(){
+  if(adminTab==='dash') setTimeout(drawAdminChart,150);
+  if(adminTab==='settings') attachSettingsForm();
+}
+
+window.setAdminTab = function(tab){ adminTab=tab; document.getElementById('app').innerHTML=renderAdmin(); attachAdmin(); };
+
+function renderAdminDash(){
+  const students = users.filter(u=>u.role==='student');
+  const managers = users.filter(u=>u.role==='manager');
+  const premUsers = users.filter(u=>u.premium);
+  return `
+  <div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px">
+      ${[
+        {n:users.length,l:'Foydalanuvchi',c:'#a78bfa',i:'👥'},
+        {n:tests.length,l:'Jami testlar',c:'#60a5fa',i:'📋'},
+        {n:results.length,l:'Natijalar',c:'#34d399',i:'📊'},
+        {n:premUsers.length,l:'Premium',c:'#fcd34d',i:'⭐'},
+        {n:managers.length,l:'Menejerlar',c:'#5eead4',i:'👩‍💼'},
+        {n:requests.filter(r=>r.status==='pending').length+payments.filter(p=>p.status==='pending').length,l:'Kutayotgan',c:'#fb923c',i:'⏳'}
+      ].map(s=>`<div class="stat-box" style="text-align:left"><div style="font-size:20px;margin-bottom:8px">${s.i}</div><div class="stat-num" style="color:${s.c};font-size:24px">${s.n}</div><div class="stat-lbl">${s.l}</div></div>`).join('')}
+    </div>
+    <div class="glass-card" style="padding:14px;margin-bottom:14px">
+      <p style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">📈 Statistika</p>
+      <canvas id="adminChart" height="140"></canvas>
+    </div>
+    <div class="glass-card" style="padding:14px">
+      <p style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">🕐 So'nggi harakatlar</p>
+      ${results.slice(-5).reverse().map(r=>{
+        const u=getUser(r.uid); const t=tests.find(t2=>t2.id===r.tid);
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--glass-border)">
+          <div style="font-size:13px"><span style="color:var(--text2)">${u?.name||'User'}</span> → <span style="color:#a78bfa">${t?.title||'Test'}</span></div>
+          <span class="badge ${r.pct>=70?'badge-green':'badge-red'}">${r.pct}%</span>
+        </div>`;
+      }).join('')||'<p style="color:var(--text3);font-size:13px;text-align:center;padding:16px">Hali natijalar yo\'q</p>'}
+    </div>
+  </div>`;
+}
+
+function drawAdminChart(){
+  const ctx = document.getElementById('adminChart')?.getContext('2d');
+  if(!ctx) return;
+  const subs = subjects.slice(0,6);
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:subs.map(s=>s.name),
+      datasets:[{
+        label:'Testlar',
+        data:subs.map(s=>tests.filter(t=>t.sid===s.id).length),
+        backgroundColor:'rgba(124,58,237,0.5)',borderColor:'#7c3aed',borderWidth:1,borderRadius:6
+      },{
+        label:'Natijalar',
+        data:subs.map(s=>results.filter(r=>tests.find(t=>t.id===r.tid&&t.sid===s.id)).length),
+        backgroundColor:'rgba(52,211,153,0.4)',borderColor:'#34d399',borderWidth:1,borderRadius:6
+      }]
+    },
+    options:{responsive:true,plugins:{legend:{labels:{color:'rgba(255,255,255,0.6)',font:{size:11}}}},scales:{y:{grid:{color:'rgba(255,255,255,0.07)'},ticks:{color:'rgba(255,255,255,0.4)',font:{size:10}}},x:{grid:{color:'rgba(255,255,255,0.07)'},ticks:{color:'rgba(255,255,255,0.4)',font:{size:10}}}}}
+  });
+}
+
+function renderAdminUsers(){
+  const searchVal = window._userSearch||'';
+  const filtered = users.filter(u=>!searchVal||u.name.toLowerCase().includes(searchVal.toLowerCase())||u.email.toLowerCase().includes(searchVal.toLowerCase()));
+  return `
+  <div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center">
+      <input class="inp" placeholder="🔍 Qidirish..." value="${searchVal}" oninput="window._userSearch=this.value;document.getElementById('adminContent').innerHTML=renderAdminUsers()" style="flex:1">
+      <button onclick="showAddUserModal()" class="btn btn-purple btn-sm" style="flex-shrink:0">+ Qo'shish</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${filtered.map(u=>`
+        <div class="glass-card" style="padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="width:40px;height:40px;border-radius:12px;background:${u.role==='admin'?'linear-gradient(135deg,#7c3aed,#6d28d9)':u.role==='manager'?'linear-gradient(135deg,#0d9488,#0891b2)':'linear-gradient(135deg,#4f46e5,#6366f1)'};display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">${u.avatar||'👤'}</div>
+              <div>
+                <div style="font-weight:700;font-size:14px">${u.name}</div>
+                <div style="color:var(--text3);font-size:12px">${u.email}</div>
+                ${u.phone?`<div style="color:var(--text3);font-size:11px">📞 ${u.phone}</div>`:''}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+              <span class="badge ${u.role==='admin'?'badge-purple':u.role==='manager'?'badge-teal':'badge-gray'}">${u.role==='admin'?'👑 Admin':u.role==='manager'?'👩‍💼 Menejer':'👨‍🎓 Student'}</span>
+              ${u.premium?'<span class="badge badge-gold">⭐ Premium</span>':''}
+              ${!u.active?'<span class="badge badge-red">🔒 Bloklangan</span>':''}
+            </div>
+          </div>
+          ${u.score?`<p style="color:var(--text3);font-size:12px;margin-bottom:10px">🏆 Ball: ${u.score} | 📊 Natijalar: ${results.filter(r=>r.uid===u.id).length}</p>`:''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button onclick="editUserModal('${u.id}')" class="btn btn-ghost btn-xs">✏️ Tahrirlash</button>
+            <button onclick="toggleAdminPremium('${u.id}')" class="btn btn-xs ${u.premium?'btn-red':'btn-gold'}">${u.premium?'⭐ Olish':'⭐ Berish'}</button>
+            <button onclick="changeRole('${u.id}')" class="btn btn-purple btn-xs">🔄 Rol</button>
+            <button onclick="toggleBlock('${u.id}')" class="btn btn-xs ${u.active?'btn-red':'btn-green'}">${u.active?'🔒 Bloklash':'🔓 Blokdan chiqarish'}</button>
+            ${u.role!=='admin'?`<button onclick="deleteUser('${u.id}')" class="btn btn-red btn-xs">🗑 O'chirish</button>`:''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+window.toggleAdminPremium = function(id){
+  const u = users.find(u=>u.id===id);
+  if(!u) return;
+  u.premium = !u.premium;
+  if(u.premium) u.premiumExpires = new Date(Date.now()+30*86400000).toISOString();
+  else u.premiumExpires = null;
+  if(me.id===id) me.premium=u.premium;
+  save(); toast(`Premium ${u.premium?'berildi':'olindi'}!`);
+  document.getElementById('adminContent').innerHTML = renderAdminUsers();
+};
+
+window.changeRole = function(id){
+  const u = users.find(u=>u.id===id);
+  if(!u||u.role==='admin') return;
+  const roles = ['student','manager'];
+  const next = roles[(roles.indexOf(u.role)+1)%roles.length];
+  if(!confirm2(`${u.name} ning rolini ${next} ga o'girish?`)) return;
+  u.role=next; u.active=true;
+  save(); toast('Rol o\'zgartirildi!');
+  document.getElementById('adminContent').innerHTML = renderAdminUsers();
+};
+
+window.toggleBlock = function(id){
+  const u = users.find(u=>u.id===id);
+  if(!u||u.role==='admin') return;
+  u.active=!u.active; save();
+  toast(`Foydalanuvchi ${u.active?'blokdan chiqarildi':'bloklandi'}!`);
+  document.getElementById('adminContent').innerHTML = renderAdminUsers();
+};
+
+window.deleteUser = function(id){
+  if(!confirm2('Foydalanuvchini o\'chirasizmi? Bu amalni qaytarib bo\'lmaydi.')) return;
+  users = users.filter(u=>u.id!==id);
+  results = results.filter(r=>r.uid!==id);
+  save(); toast('O\'chirildi!');
+  document.getElementById('adminContent').innerHTML = renderAdminUsers();
+};
+
+function showAddUserModal(){
+  const html = `
+  <div id="addUModal" class="modal modal-center" onclick="if(event.target===this)closeAddU()">
+    <div class="modal-box">
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:18px">👤 Yangi foydalanuvchi</h3>
+      <form id="addUForm" style="display:flex;flex-direction:column;gap:12px">
+        <div><label class="lbl">To'liq ism *</label><input class="inp" id="auName" placeholder="Ism Familiya" required></div>
+        <div><label class="lbl">Email *</label><input class="inp" type="email" id="auEmail" placeholder="email@example.com" required></div>
+        <div><label class="lbl">Telefon</label><input class="inp" type="tel" id="auPhone" placeholder="+998 90 ..."></div>
+        <div><label class="lbl">Telegram</label><input class="inp" id="auTg" placeholder="@username"></div>
+        <div><label class="lbl">Parol *</label><input class="inp" type="password" id="auPass" placeholder="Kamida 6 belgi" required></div>
+        <div><label class="lbl">Rol</label>
+          <select class="inp" id="auRole">
+            <option value="student">👨‍🎓 Student</option>
+            <option value="manager">👩‍💼 Menejer</option>
+            <option value="admin">👑 Admin</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button type="button" onclick="closeAddU()" class="btn btn-ghost" style="flex:1">Bekor</button>
+          <button type="submit" class="btn btn-purple" style="flex:2">✓ Qo'shish</button>
+        </div>
+      </form>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+  document.getElementById('addUForm').onsubmit = e => {
+    e.preventDefault();
+    const email = document.getElementById('auEmail').value.trim().toLowerCase();
+    if(users.find(u=>u.email.toLowerCase()===email)){ toast('Bu email allaqachon mavjud!','error'); return; }
+    const pass = document.getElementById('auPass').value;
+    if(pass.length<6){ toast('Parol kamida 6 belgi!','error'); return; }
+    const role = document.getElementById('auRole').value;
+    users.push({
+      id:uid(), name:document.getElementById('auName').value, email, pass,
+      phone:document.getElementById('auPhone').value, tg:document.getElementById('auTg').value,
+      role, premium:false, active:true, score:0, avatar:role==='admin'?'👑':role==='manager'?'👩‍💼':'👨‍🎓',
+      created:new Date().toISOString(), premiumExpires:null
+    });
+    save(); closeAddU(); toast('Foydalanuvchi qo\'shildi!');
+    document.getElementById('adminContent').innerHTML = renderAdminUsers();
+  };
+}
+window.closeAddU = function(){ document.getElementById('addUModal')?.remove(); };
+
+function editUserModal(id){
+  const u = users.find(u=>u.id===id);
+  if(!u) return;
+  const html = `
+  <div id="editUModal" class="modal modal-center" onclick="if(event.target===this)closeEditU()">
+    <div class="modal-box">
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:18px">✏️ Tahrirlash: ${u.name}</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div><label class="lbl">To'liq ism</label><input class="inp" id="euName" value="${u.name}"></div>
+        <div><label class="lbl">Email</label><input class="inp" type="email" id="euEmail" value="${u.email}"></div>
+        <div><label class="lbl">Telefon</label><input class="inp" type="tel" id="euPhone" value="${u.phone||''}"></div>
+        <div><label class="lbl">Telegram</label><input class="inp" id="euTg" value="${u.tg||''}"></div>
+        <div><label class="lbl">Yangi parol (bo'sh qoldirsa o'zgarmasin)</label><input class="inp" type="password" id="euPass" placeholder="Yangi parol..."></div>
+        <div><label class="lbl">Rol</label>
+          <select class="inp" id="euRole">
+            <option value="student" ${u.role==='student'?'selected':''}>👨‍🎓 Student</option>
+            <option value="manager" ${u.role==='manager'?'selected':''}>👩‍💼 Menejer</option>
+            <option value="admin" ${u.role==='admin'?'selected':''}>👑 Admin</option>
+          </select>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+          <label class="switch"><input type="checkbox" id="euPrem" ${u.premium?'checked':''}><span class="slider"></span></label>
+          <span>⭐ Premium</span>
+        </label>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button onclick="closeEditU()" class="btn btn-ghost" style="flex:1">Bekor</button>
+          <button onclick="saveEditU('${u.id}')" class="btn btn-purple" style="flex:2">✓ Saqlash</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+window.closeEditU = function(){ document.getElementById('editUModal')?.remove(); };
+window.saveEditU = function(id){
+  const u = users.find(u=>u.id===id);
+  if(!u) return;
+  u.name = document.getElementById('euName').value;
+  u.email = document.getElementById('euEmail').value;
+  u.phone = document.getElementById('euPhone').value;
+  u.tg = document.getElementById('euTg').value;
+  const newPass = document.getElementById('euPass').value;
+  if(newPass.length>=6) u.pass = newPass;
+  u.role = document.getElementById('euRole').value;
+  u.premium = document.getElementById('euPrem').checked;
+  u.active = true;
+  if(me.id===id){ me.name=u.name; me.email=u.email; me.premium=u.premium; }
+  save(); closeEditU(); toast('Saqlandi!');
+  document.getElementById('adminContent').innerHTML = renderAdminUsers();
+};
+
+function renderAdminTests(){
+  return `
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <p style="font-size:14px;font-weight:700">${tests.length} ta test</p>
+      <button onclick="showAdminCreateTest()" class="btn btn-purple btn-sm">+ Yangi test</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${tests.map(t=>{
+        const sub=getSub(t.sid); const creator=getUser(t.createdBy);
+        return `
+        <div class="glass-card" style="padding:14px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+            <div style="display:flex;gap:10px;align-items:center">
+              <span style="font-size:26px">${sub.icon}</span>
+              <div>
+                <h3 style="font-size:14px;font-weight:700">${t.title}</h3>
+                <p style="color:var(--text3);font-size:12px">${sub.name} • ${t.questions.length} savol</p>
+                ${creator?`<p style="color:var(--text3);font-size:11px">Tuzuvchi: ${creator.name}</p>`:''}
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+              ${t.premium?'<span class="badge badge-gold">⭐ Premium</span>':'<span class="badge badge-green">Bepul</span>'}
+              ${t.active?'<span class="badge badge-green">● Faol</span>':'<span class="badge badge-red">● Nofaol</span>'}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+            <span class="badge badge-gray">⏱ ${Math.floor(t.time/60)} daq</span>
+            <span class="badge badge-gray">📊 ${results.filter(r=>r.tid===t.id).length} natija</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button onclick="adminEditQ('${t.id}')" class="btn btn-purple btn-xs">📝 Savollar</button>
+            <button onclick="openTestSettings('${t.id}')" class="btn btn-ghost btn-xs">⚙️ Sozlama</button>
+            <button onclick="toggleTestActive('${t.id}')" class="btn btn-xs ${t.active?'btn-red':'btn-green'}">${t.active?'Nofaol':'Faol'} qilish</button>
+            <button onclick="adminDelTest('${t.id}')" class="btn btn-red btn-xs">🗑 O'chirish</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+window.toggleTestActive = function(id){
+  const t=tests.find(t=>t.id===id);
+  if(t){ t.active=!t.active; save(); toast(`Test ${t.active?'faollashtirildi':'nofaol qilindi'}!`); }
+  document.getElementById('adminContent').innerHTML = renderAdminTests();
+};
+window.adminDelTest = function(id){
+  if(!confirm2('Testni o\'chirasizmi?')) return;
+  tests=tests.filter(t=>t.id!==id); save(); toast('Test o\'chirildi!');
+  document.getElementById('adminContent').innerHTML = renderAdminTests();
+};
+window.adminEditQ = function(id){
+  editTest=tests.find(t=>t.id===id);
+  if(editTest) document.getElementById('app').innerHTML=renderQEditor();
+};
+window.showAdminCreateTest = function(){
+  // Open create form inside admin tests tab
+  const html=`
+  <div class="glass-card" style="padding:20px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h3 style="font-size:15px;font-weight:700">+ Yangi test</h3>
+      <button onclick="document.getElementById('adminContent').innerHTML=renderAdminTests()" class="btn btn-ghost btn-xs">✕</button>
+    </div>
+    <form id="adCrForm" style="display:flex;flex-direction:column;gap:12px">
+      <div><label class="lbl">Test nomi *</label><input class="inp" id="acTitle" placeholder="Test nomi..." required></div>
+      <div><label class="lbl">Fan</label><select class="inp" id="acSub">${subjects.map(s=>`<option value="${s.id}">${s.icon} ${s.name}</option>`).join('')}</select></div>
+      <div><label class="lbl">Tavsif</label><textarea class="inp" id="acDesc" rows="2" placeholder="Tavsif..."></textarea></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div><label class="lbl">Vaqt (daqiqa)</label><input class="inp" type="number" id="acTime" value="30" min="5"></div>
+        <div><label class="lbl">O'tish (%)</label><input class="inp" type="number" id="acPass" value="60" min="10"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+        <label class="switch"><input type="checkbox" id="acPrem"><span class="slider"></span></label>
+        <span>⭐ Premium test</span>
+      </label>
+      <button type="submit" class="btn btn-purple btn-full">Yaratish →</button>
+    </form>
+  </div>
+  <div id="existTests">${renderAdminTestsOnly()}</div>`;
+  document.getElementById('adminContent').innerHTML=html;
+  document.getElementById('adCrForm').onsubmit=e=>{
+    e.preventDefault();
+    const newT={id:uid(),title:document.getElementById('acTitle').value,sid:document.getElementById('acSub').value,desc:document.getElementById('acDesc').value,time:parseInt(document.getElementById('acTime').value)*60,passPercent:parseInt(document.getElementById('acPass').value),premium:document.getElementById('acPrem').checked,active:true,createdBy:me.id,created:new Date().toISOString(),questions:[]};
+    tests.push(newT); save(); toast('Test yaratildi!');
+    document.getElementById('adminContent').innerHTML=renderAdminTests();
+  };
+};
+function renderAdminTestsOnly(){ return tests.map(t=>`<div class="glass-card" style="padding:12px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;font-weight:600">${t.title}</span><span class="badge badge-gray">${t.questions.length} savol</span></div></div>`).join(''); }
+
+function renderAdminRequests(){
+  const pending = requests.filter(r=>r.status==='pending');
+  const done = requests.filter(r=>r.status!=='pending');
+  return `
+  <div>
+    ${pending.length===0?`<div style="text-align:center;padding:48px;color:var(--text3)"><div style="font-size:40px;margin-bottom:8px">📭</div><p>Yangi so'rovlar yo'q</p></div>`:
+    `<p style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px">⏳ Kutayotgan (${pending.length})</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+      ${pending.map(r=>`
+        <div class="glass-card" style="padding:16px">
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+            <span style="font-size:28px">👩‍💼</span>
+            <div>
+              <div style="font-weight:700;font-size:15px">${r.name}</div>
+              <div style="color:var(--text3);font-size:12px">${r.email}</div>
+              ${r.phone?`<div style="color:var(--text3);font-size:11px">📞 ${r.phone}</div>`:''}
+              ${r.tg?`<div style="color:var(--text3);font-size:11px">💬 ${r.tg}</div>`:''}
+              <div style="color:var(--text3);font-size:11px;margin-top:2px">🕐 ${fmtDate(r.created)}</div>
+            </div>
+            <span class="badge badge-orange" style="margin-left:auto">⏳ Kutmoqda</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button onclick="approveReq('${r.id}')" class="btn btn-green btn-sm" style="flex:1">✅ Tasdiqlash</button>
+            <button onclick="rejectReq('${r.id}')" class="btn btn-red btn-sm" style="flex:1">❌ Rad etish</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>`}
+    ${done.length>0?`
+    <p style="font-size:12px;font-weight:600;color:var(--text3);margin-bottom:8px;text-transform:uppercase">Ko'rib chiqilgan</p>
+    ${done.slice(-5).reverse().map(r=>`
+      <div class="glass-inner" style="padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px">${r.name}</span>
+        <span class="badge ${r.status==='approved'?'badge-green':'badge-red'}">${r.status==='approved'?'✅ Tasdiqlandi':'❌ Rad etildi'}</span>
+      </div>
+    `).join('')}`:''}
+  </div>`;
+}
+
+window.approveReq = function(id){
+  const req = requests.find(r=>r.id===id);
+  if(!req) return;
+  req.status='approved';
+  const u = users.find(u=>u.id===req.uid);
+  if(u){ u.role='manager'; u.active=true; }
+  save(); toast('Menejer tasdiqlandi!');
+  document.getElementById('adminContent').innerHTML = renderAdminRequests();
+};
+window.rejectReq = function(id){
+  const req = requests.find(r=>r.id===id);
+  if(req) req.status='rejected';
+  save(); toast('Rad etildi!','error');
+  document.getElementById('adminContent').innerHTML = renderAdminRequests();
+};
+
+function renderAdminPayments(){
+  const pending = payments.filter(p=>p.status==='pending');
+  const done = payments.filter(p=>p.status!=='pending');
+  return `
+  <div>
+    ${pending.length===0?`<div style="text-align:center;padding:48px;color:var(--text3)"><div style="font-size:40px;margin-bottom:8px">💰</div><p>Yangi to'lov so'rovlari yo'q</p></div>`:
+    `<p style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:10px">⏳ Kutayotgan to'lovlar (${pending.length})</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+      ${pending.map(p=>`
+        <div class="glass-card" style="padding:16px;border:1px solid rgba(245,158,11,0.25)">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+            <div>
+              <div style="font-weight:700;font-size:15px">${p.name}</div>
+              <div style="color:var(--text3);font-size:12px">📞 ${p.phone}</div>
+              ${p.tg?`<div style="color:var(--text3);font-size:12px">💬 ${p.tg}</div>`:''}
+              ${p.note?`<div style="color:var(--text3);font-size:12px;margin-top:4px">📝 ${p.note}</div>`:''}
+              <div style="color:var(--text3);font-size:11px">🕐 ${fmtDate(p.created)}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:18px;font-weight:800;color:#fcd34d">${fmt(p.amount)}</div>
+              <div style="color:var(--text3);font-size:11px">${S.currency}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button onclick="activatePrem('${p.id}','${p.uid}')" class="btn btn-green btn-sm" style="flex:1">✅ Premium faollashtirish</button>
+            <button onclick="rejectPay('${p.id}')" class="btn btn-red btn-sm" style="flex:1">❌ Rad etish</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>`}
+    ${done.length>0?`
+    <p style="font-size:12px;font-weight:600;color:var(--text3);margin-bottom:8px;text-transform:uppercase">Tarix</p>
+    ${done.slice(-5).reverse().map(p=>`
+      <div class="glass-inner" style="padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center">
+        <div><span style="font-size:13px;font-weight:600">${p.name}</span><span style="color:var(--text3);font-size:11px;margin-left:6px">${fmt(p.amount)} ${S.currency}</span></div>
+        <span class="badge ${p.status==='approved'?'badge-green':'badge-red'}">${p.status==='approved'?'✅':'❌'}</span>
+      </div>
+    `).join('')}`:''}
+  </div>`;
+}
+
+window.activatePrem = function(pid,uid){
+  const p=payments.find(p=>p.id===pid); const u=users.find(u=>u.id===uid);
+  if(p){ p.status='approved'; p.approvedAt=new Date().toISOString(); }
+  if(u){ u.premium=true; u.premiumExpires=new Date(Date.now()+30*86400000).toISOString(); }
+  if(me.id===uid){ me.premium=true; }
+  save(); toast('Premium faollashtirildi! 🎉');
+  document.getElementById('adminContent').innerHTML = renderAdminPayments();
+};
+window.rejectPay = function(id){
+  const p=payments.find(p=>p.id===id);
+  if(p) p.status='rejected';
+  save(); toast('Rad etildi!','error');
+  document.getElementById('adminContent').innerHTML = renderAdminPayments();
+};
+
+function renderAdminSettings(){
+  return `
+  <div class="glass-card" style="padding:20px">
+    <h3 style="font-size:16px;font-weight:700;margin-bottom:18px">⚙️ Platforma sozlamalari</h3>
+    <form id="settingsForm" style="display:flex;flex-direction:column;gap:14px">
+      <div><label class="lbl">Platforma nomi</label><input class="inp" id="spName" value="${S.name}" required></div>
+      <div><label class="lbl">Logo (emoji)</label><input class="inp" id="spLogo" value="${S.logo}" style="font-size:24px;text-align:center"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div><label class="lbl">Premium narxi</label><input class="inp" type="number" id="spPrice" value="${S.premiumPrice}" required></div>
+        <div><label class="lbl">Valyuta</label><input class="inp" id="spCurr" value="${S.currency}"></div>
+      </div>
+      <div><label class="lbl">To'lov telefon</label><input class="inp" type="tel" id="spPhone" value="${S.payPhone}"></div>
+      <div><label class="lbl">To'lov Telegram</label><input class="inp" id="spTg" value="${S.payTg}"></div>
+      <div><label class="lbl">To'lov ko'rsatmasi</label><textarea class="inp" id="spNote" rows="3">${S.payNote}</textarea></div>
+      <div class="divider"></div>
+      <h3 style="font-size:14px;font-weight:700;margin-bottom:8px">🎓 Fanlarni boshqarish</h3>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px">
+        ${subjects.map(s=>`
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:11px;background:rgba(255,255,255,0.05);border:1px solid var(--glass-border)">
+            <span style="font-size:20px">${s.icon}</span>
+            <span style="flex:1;font-size:14px">${s.name}</span>
+            <button type="button" onclick="delSubject('${s.id}')" class="btn btn-red btn-xs">🗑</button>
+          </div>
+        `).join('')}
+      </div>
+      <button type="button" onclick="showAddSubject()" class="btn btn-ghost btn-sm">+ Fan qo'shish</button>
+      <div class="divider"></div>
+      <button type="submit" class="btn btn-purple btn-full" style="height:46px">💾 Saqlash</button>
+    </form>
+  </div>`;
+}
+
+function attachSettingsForm(){
+  setTimeout(()=>{
+    const f = document.getElementById('settingsForm');
+    if(f) f.onsubmit = e => {
+      e.preventDefault();
+      S.name = document.getElementById('spName').value;
+      S.logo = document.getElementById('spLogo').value;
+      S.premiumPrice = parseInt(document.getElementById('spPrice').value);
+      S.currency = document.getElementById('spCurr').value;
+      S.payPhone = document.getElementById('spPhone').value;
+      S.payTg = document.getElementById('spTg').value;
+      S.payNote = document.getElementById('spNote').value;
+      save(); document.title=S.name; toast('Sozlamalar saqlandi!');
+    };
+  },100);
+}
+
+window.delSubject = function(id){
+  if(!confirm2('Fanni o\'chirasizmi?')) return;
+  subjects=subjects.filter(s=>s.id!==id); save(); toast('Fan o\'chirildi!');
+  document.getElementById('adminContent').innerHTML=renderAdminSettings();
+  attachSettingsForm();
+};
+
+function showAddSubject(){
+  const html=`
+  <div id="addSubModal" class="modal modal-center" onclick="if(event.target===this)closeAddSub()">
+    <div class="modal-box">
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:16px">+ Yangi fan</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div><label class="lbl">Fan nomi *</label><input class="inp" id="subName" placeholder="Masalan: Geografiya"></div>
+        <div><label class="lbl">Icon (emoji) *</label><input class="inp" id="subIcon" placeholder="🌍" style="font-size:24px;text-align:center"></div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button onclick="closeAddSub()" class="btn btn-ghost" style="flex:1">Bekor</button>
+          <button onclick="saveSubject()" class="btn btn-purple" style="flex:2">✓ Qo'shish</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+window.closeAddSub=function(){document.getElementById('addSubModal')?.remove();};
+window.saveSubject=function(){
+  const name=document.getElementById('subName')?.value;
+  const icon=document.getElementById('subIcon')?.value||'📚';
+  if(!name){toast('Fan nomi kiritng!','error');return;}
+  subjects.push({id:uid(),name,icon,color:'purple'});
+  save();closeAddSub();toast('Fan qo\'shildi!');
+  document.getElementById('adminContent').innerHTML=renderAdminSettings();
+  attachSettingsForm();
+};
+
+// ============================================================
+// PROFILE EDIT
+// ============================================================
+function editProfile(){
+  const html=`
+  <div id="editProfModal" class="modal modal-center" onclick="if(event.target===this)closeEditProf()">
+    <div class="modal-box">
+      <h3 style="font-size:17px;font-weight:700;margin-bottom:18px">✏️ Profilni tahrirlash</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div><label class="lbl">To'liq ism</label><input class="inp" id="epName" value="${me.name}"></div>
+        <div><label class="lbl">Telefon</label><input class="inp" type="tel" id="epPhone" value="${me.phone||''}"></div>
+        <div><label class="lbl">Telegram</label><input class="inp" id="epTg" value="${me.tg||''}"></div>
+        <div><label class="lbl">Yangi parol (ixtiyoriy)</label><input class="inp" type="password" id="epPass" placeholder="Kamida 6 belgi..."></div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button onclick="closeEditProf()" class="btn btn-ghost" style="flex:1">Bekor</button>
+          <button onclick="saveEditProf()" class="btn btn-purple" style="flex:2">✓ Saqlash</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+window.closeEditProf=function(){document.getElementById('editProfModal')?.remove();};
+window.saveEditProf=function(){
+  const u=users.find(u=>u.id===me.id);
+  const name=document.getElementById('epName').value;
+  const phone=document.getElementById('epPhone').value;
+  const tg=document.getElementById('epTg').value;
+  const pass=document.getElementById('epPass').value;
+  if(u){u.name=name;u.phone=phone;u.tg=tg;if(pass.length>=6)u.pass=pass;}
+  me.name=name;me.phone=phone;me.tg=tg;
+  save();closeEditProf();toast('Profil yangilandi!');
+  render();
+};
+
+// ============================================================
+// INIT
+// ============================================================
+load();
+render();
+</script>
+</body>
+</html>
